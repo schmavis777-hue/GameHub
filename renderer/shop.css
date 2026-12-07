@@ -1,0 +1,15 @@
+.shop-body { display: block; overflow: hidden; }
+.shop-bar { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.shop-nav { display: flex; gap: 4px; }
+.shop-nav .icon-btn { width: 32px; height: 32px; font-size: 15px; }
+.shop-nav .icon-btn:disabled { opacity: .35; cursor: default; }
+.shop-tabs { display: flex; gap: 2px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
+.shop-tabs button { display: flex; align-items: center; gap: 7px; background: none; border: 0; padding: 6px 11px; border-radius: 6px; color: var(--muted); font-weight: 500; }
+.shop-tabs button.active { background: var(--line); color: var(--text); }
+.shop-tabs .dot { display: inline-block; }
+.shop-url { flex: 1; min-width: 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 7px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.shop-url.loading { color: var(--text); }
+.shop-status { font-size: 12px; color: var(--muted); white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+.shop-status.ok { color: var(--ok); }
+.shop-status.err { color: #ff8a8d; }
+.shop-bar .btn { padding: 7px 12px; white-space: nowrap; }

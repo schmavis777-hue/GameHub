@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameHub – alle deine PC-Spiele in einem Regal</title>
+  <meta name="description" content="GameHub zeigt deine Spiele von Steam, Epic Games, GOG, EA app und Ubisoft Connect in einer Bibliothek. Starten, installieren, aktualisieren und einkaufen – kostenlos und Open Source für Windows.">
+  <meta property="og:title" content="GameHub – alle deine PC-Spiele in einem Regal">
+  <meta property="og:description" content="Steam, Epic Games, GOG, EA app und Ubisoft Connect in einer Bibliothek. Kostenlos und Open Source für Windows.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#DDE3FF">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preload" href="fonts/BricolageGrotesque.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="top">
+    <a class="logo" href="#" aria-label="GameHub Startseite"><img src="icon.png" alt="" width="32" height="32">GameHub</a>
+    <nav aria-label="Seitennavigation">
+      <a href="#koennen">Funktionen</a>
+      <a href="#launcher">Launcher</a>
+      <a href="#start">Installation</a>
+      <a class="nav-gh" href="https://github.com/schmavis777-hue/GameHub">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="inhalt">
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="line">Fünf Launcher.</span>
+        <span class="line big">Ein Regal.</span>
+      </h1>
+      <p class="hero-lead">GameHub holt deine Spiele aus Steam, Epic Games, GOG, der EA app und Ubisoft Connect in eine Bibliothek. Du startest, installierst und aktualisierst sie von einem Ort aus.</p>
+
+      <div class="shelf" aria-hidden="true">
+        <div class="pile" data-store="steam" style="--n:5">
+          <i style="--h:88%">Sternenfahrt</i><i style="--h:100%">Kupferwald</i><i style="--h:80%">Nachtzug</i><i style="--h:94%">Eisenkrone</i><i style="--h:84%">Bergwacht</i>
+        </div>
+        <div class="pile" data-store="epic" style="--n:3">
+          <i style="--h:96%">Wüstenfunk</i><i style="--h:82%">Tiefsee 9</i><i style="--h:90%">Glasturm</i>
+        </div>
+        <div class="pile" data-store="gog" style="--n:3">
+          <i style="--h:86%">Moosland</i><i style="--h:98%">Schattenpost</i><i style="--h:78%">Laternen</i>
+        </div>
+        <div class="pile" data-store="ea" style="--n:2">
+          <i style="--h:92%">Rotes Signal</i><i style="--h:84%">Funkstille</i>
+        </div>
+        <div class="pile" data-store="ubisoft" style="--n:3">
+          <i style="--h:100%">Brückenbau</i><i style="--h:88%">Blaue Stunde</i><i style="--h:80%">Kometenjagd</i>
+        </div>
+        <div class="plank"></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-download" href="https://github.com/schmavis777-hue/GameHub/releases/latest">
+          <span class="btn-main">Für Windows herunterladen</span>
+          <span class="btn-sub">Kostenlos, Windows 10 und 11</span>
+        </a>
+        <a class="btn-plain" href="https://github.com/schmavis777-hue/GameHub">Quellcode auf GitHub ansehen</a>
+      </div>
+    </section>
+
+    <section class="features" id="koennen" aria-labelledby="koennen-titel">
+      <h2 id="koennen-titel">Was GameHub für dich erledigt</h2>
+
+      <div class="feature-row">
+        <div class="feature-text">
+          <h3>Eine Bibliothek statt fünf Fenster</h3>
+          <p>Installierte Spiele findet GameHub selbst, auch ohne Anmeldung. Verbindest du deine Konten, erscheinen auch die Spiele, die du gekauft, aber noch nicht installiert hast.</p>
+          <p>Die Bibliothek ist nach Launchern geordnet. Oben stehen die Spiele, die du zuletzt gespielt hast, und alle, für die ein Update bereitliegt.</p>
+        </div>
+        <figure class="app-shot" aria-label="Vereinfachte Ansicht der GameHub-Bibliothek">
+          <div class="app-side">
+            <b>GameHub</b>
+            <span class="on">Alle Spiele</span>
+            <span><em class="d steam"></em>Steam</span>
+            <span><em class="d epic"></em>Epic Games</span>
+            <span><em class="d gog"></em>GOG</span>
+            <span><em class="d ea"></em>EA app</span>
+            <span><em class="d ubisoft"></em>Ubisoft</span>
+          </div>
+          <div class="app-main">
+            <div class="app-search">Spiele durchsuchen …</div>
+            <div class="app-grid">
+              <span class="tile steam"></span><span class="tile epic"></span><span class="tile gog"></span><span class="tile ea"></span>
+              <span class="tile ubisoft"></span><span class="tile steam"></span><span class="tile gog"></span><span class="tile epic"></span>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <ul class="feature-list">
+        <li>
+          <h3>Starten, installieren, aktualisieren</h3>
+          <p>Jeder Knopf schickt den Befehl an den richtigen Launcher. Kopierschutz, Cloud-Spielstände und Downloads laufen weiter dort, wo sie hingehören.</p>
+        </li>
+        <li>
+          <h3>Einkaufen ohne Umweg</h3>
+          <p>Das Shop-Fenster zeigt alle fünf Shops in Tabs. Nach dem Kauf steht das Spiel automatisch in deiner Bibliothek.</p>
+        </li>
+        <li>
+          <h3>Steam-Familie und versteckte Spiele</h3>
+          <p>Geteilte Spiele deiner Steam-Familie bekommen ein eigenes Schild. Was du in Steam versteckt hast, bleibt auch hier versteckt, bis du <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>H</kbd> drückst.</p>
+        </li>
+        <li>
+          <h3>Cover für jedes Spiel</h3>
+          <p>Wo ein Launcher keine Bilder liefert, sucht GameHub das passende Cover selbst. Die Oberfläche gibt es auf Deutsch und Englisch.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="stores" id="launcher" aria-labelledby="launcher-titel">
+      <h2 id="launcher-titel">Was mit welchem Launcher geht</h2>
+      <p class="section-lead">Ehrlich aufgeschlüsselt: Steam, Epic und GOG sind die verlässlichsten. EA und Ubisoft bieten keine offizielle Schnittstelle für Bibliotheken, deshalb kann deren Anmeldung zeitweise ausfallen. Installierte Spiele erkennt GameHub immer.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Launcher</th>
+              <th scope="col">Installierte Spiele</th>
+              <th scope="col">Ganze Bibliothek</th>
+              <th scope="col">Starten</th>
+              <th scope="col">Installieren</th>
+              <th scope="col">Updates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><em class="d steam"></em>Steam</th><td class="y">Ja</td><td class="y">Mit API-Key</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Erkennt Updates</td></tr>
+            <tr><th scope="row"><em class="d epic"></em>Epic Games</th><td class="y">Ja</td><td class="y">Mit Anmeldung</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Erkennt Updates</td></tr>
+            <tr><th scope="row"><em class="d gog"></em>GOG</th><td class="y">Ja</td><td class="y">Mit Anmeldung</td><td class="y">Ja, auch ohne Galaxy</td><td class="p">Über GOG Galaxy</td><td class="p">Über GOG Galaxy</td></tr>
+            <tr><th scope="row"><em class="d ea"></em>EA app</th><td class="y">Ja</td><td class="p">Inoffiziell</td><td class="y">Ja</td><td class="p">Über die EA app</td><td class="p">Beim Start</td></tr>
+            <tr><th scope="row"><em class="d ubisoft"></em>Ubisoft Connect</th><td class="y">Ja</td><td class="p">Inoffiziell</td><td class="y">Ja</td><td class="y">Ja</td><td class="p">Beim Start</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="start-titel">
+      <h2 id="start-titel">In drei Schritten startklar</h2>
+      <ol class="steps">
+        <li>
+          <h3>Herunterladen</h3>
+          <p>Lade auf GitHub den Installer oder die portable Version ohne Installation herunter.</p>
+        </li>
+        <li>
+          <h3>Öffnen</h3>
+          <p>GameHub findet die installierten Spiele aller Launcher sofort, ganz ohne Einrichtung.</p>
+        </li>
+        <li>
+          <h3>Konten verbinden</h3>
+          <p>Unter „Konten“ meldest du dich bei den Launchern an, damit auch deine nicht installierten Spiele erscheinen.</p>
+        </li>
+      </ol>
+      <a class="btn-download small" href="https://github.com/schmavis777-hue/GameHub/releases/latest">
+        <span class="btn-main">GameHub herunterladen</span>
+      </a>
+    </section>
+
+    <section class="fine" aria-labelledby="fine-titel">
+      <h2 id="fine-titel">Gut zu wissen</h2>
+      <div class="fine-grid">
+        <p><strong>Die Launcher bleiben nötig.</strong> GameHub ersetzt sie nicht, sondern steuert sie. Steam, die EA app und die anderen müssen installiert sein, damit Spiele starten.</p>
+        <p><strong>Deine Daten bleiben bei dir.</strong> Anmeldungen und Schlüssel speichert GameHub verschlüsselt auf deinem PC. Bezahlt wird direkt im jeweiligen Shop, GameHub sieht keine Zahlungsdaten.</p>
+        <p><strong>Offener Quellcode.</strong> Jede Zeile liegt auf GitHub. Du kannst nachlesen, was GameHub tut, und die App selbst bauen.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>GameHub ist ein privates Open-Source-Projekt unter MIT-Lizenz und steht in keiner Verbindung zu Valve, Epic Games, GOG, Electronic Arts oder Ubisoft. Alle Marken gehören ihren Inhabern.</p>
+    <p><a href="https://github.com/schmavis777-hue/GameHub">GitHub</a> <a href="https://github.com/schmavis777-hue/GameHub/releases">Alle Versionen</a> <a href="https://github.com/schmavis777-hue/GameHub/issues">Fehler melden</a></p>
+  </footer>
+</body>
+</html>

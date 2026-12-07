@@ -1,0 +1,38 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+const call = (ch) => (...args) => ipcRenderer.invoke(ch, ...args);
+
+contextBridge.exposeInMainWorld('api', {
+  library: call('library:get'),
+  launch: call('game:launch'),
+  install: call('game:install'),
+  update: call('game:update'),
+  uninstall: call('game:uninstall'),
+  openFolder: call('game:folder'),
+  size: call('game:size'),
+  openStore: call('game:store'),
+  toggleFavorite: call('game:favorite'),
+  toggleHidden: call('game:hide'),
+  openLauncher: call('launcher:open'),
+  accounts: call('accounts:get'),
+  steamLogin: call('accounts:steamLogin'),
+  steamKey: call('accounts:steamKey'),
+  steamManual: call('accounts:steamManual'),
+  familyLogin: call('accounts:familyLogin'),
+  familyToken: call('accounts:familyToken'),
+  familyOff: call('accounts:familyOff'),
+  epicLogin: call('accounts:epicLogin'),
+  gogLogin: call('accounts:gogLogin'),
+  eaLogin: call('accounts:eaLogin'),
+  ubisoftLogin: call('accounts:ubisoftLogin'),
+  sync: call('accounts:sync'),
+  logout: call('accounts:logout'),
+  settings: call('settings:get'),
+  setSettings: call('settings:set'),
+  pickFolder: call('settings:pickFolder'),
+  openUrl: call('app:openUrl'),
+  openShop: call('shop:open'),
+  diagnose: call('app:diagnose'),
+  onLibraryChanged: (fn) => ipcRenderer.on('library:changed', fn),
+  onToast: (fn) => ipcRenderer.on('app:toast', (_e, msg) => fn(msg)),
+});

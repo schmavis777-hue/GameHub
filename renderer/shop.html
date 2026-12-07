@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>GameHub Shop</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body class="shop-body">
+  <header class="shop-bar">
+    <div class="shop-nav">
+      <button class="icon-btn" id="back" data-nav="back">←</button>
+      <button class="icon-btn" id="forward" data-nav="forward">→</button>
+      <button class="icon-btn" id="reload" data-nav="reload">↻</button>
+      <button class="icon-btn" id="home" data-nav="home">⌂</button>
+    </div>
+    <nav class="shop-tabs" id="tabs">
+      <button data-shop="steam"><span class="dot dot-steam"></span>Steam</button>
+      <button data-shop="epic"><span class="dot dot-epic"></span>Epic</button>
+      <button data-shop="gog"><span class="dot dot-gog"></span>GOG</button>
+      <button data-shop="ea"><span class="dot dot-ea"></span>EA</button>
+      <button data-shop="ubisoft"><span class="dot dot-ubisoft"></span>Ubisoft</button>
+    </nav>
+    <div class="shop-url" id="url"></div>
+    <div class="shop-status" id="status"></div>
+    <button class="btn ghost" id="sync"></button>
+    <button class="icon-btn" id="external" data-nav="external">↗</button>
+  </header>
+  <script src="shop.js"></script>
+</body>
+</html>

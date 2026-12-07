@@ -1,0 +1,163 @@
+<p align="center"><img src="build/icon.png" width="96" alt="GameHub"></p>
+
+<h1 align="center">GameHub</h1>
+
+<p align="center">
+  Alle PC-Spiele aus <b>Steam, Epic Games, GOG, EA app und Ubisoft Connect</b> in einer Bibliothek.<br>
+  Starten, installieren, aktualisieren und einkaufen von einem Ort aus. Für Windows, kostenlos, Open Source.
+</p>
+
+<p align="center">
+  <a href="https://github.com/schmavis777-hue/GameHub/releases/latest"><b>Herunterladen</b></a> ·
+  <a href="#selbst-bauen">Selbst bauen</a> ·
+  <a href="#english">English</a>
+</p>
+
+![GameHub-Bibliothek](docs/screenshot-library.png)
+
+## Funktionen
+
+- **Eine Bibliothek für fünf Launcher.** Installierte Spiele werden automatisch erkannt. Mit verbundenen Konten erscheinen auch gekaufte, nicht installierte Spiele.
+- **Starten, installieren, deinstallieren, aktualisieren.** Jede Aktion läuft über den passenden Launcher. Updates erkennt GameHub bei Steam und Epic.
+- **Shop-Fenster.** Die Shops von Steam, Epic, GOG, EA und Ubisoft in Tabs. Gekaufte Spiele landen automatisch in der Bibliothek.
+- **Steam-Familienbibliothek** mit eigenem Schild für geteilte Spiele.
+- **Versteckte Steam-Spiele** bleiben versteckt. <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>H</kbd> zeigt sie an.
+- **Cover für alle Spiele.** Wo ein Launcher keine Bilder liefert, sucht GameHub sie im Steam-Shop.
+- **Deutsch und Englisch**, umschaltbar in der Seitenleiste.
+- Weiterspielen-Leiste, Favoriten, Suche, Filter, Sortierung, Spiele ausblenden, Diagnose.
+
+## Was mit welchem Launcher geht
+
+| Launcher | Installierte Spiele | Ganze Bibliothek | Starten | Installieren | Updates |
+|---|---|---|---|---|---|
+| Steam | ✓ | ✓ mit Web API Key | ✓ | ✓ | erkennt Updates |
+| Epic Games | ✓ | ✓ mit Anmeldung | ✓ | ✓ | erkennt Updates |
+| GOG | ✓ | ✓ mit Anmeldung | ✓ auch ohne Galaxy | über GOG Galaxy | über GOG Galaxy |
+| EA app | ✓ | inoffiziell | ✓ | über die EA app | beim Start |
+| Ubisoft Connect | ✓ | inoffiziell | ✓ | ✓ | beim Start |
+
+Die Launcher selbst müssen installiert bleiben. GameHub steuert sie nur, Kopierschutz, Downloads und Cloud-Spielstände bleiben bei ihnen.
+
+## Installation
+
+1. Unter [Releases](https://github.com/schmavis777-hue/GameHub/releases/latest) `GameHub-Setup-x.y.z.exe` (Installer) oder `GameHub-Portable-x.y.z.exe` (ohne Installation) herunterladen.
+2. Starten. Installierte Spiele erscheinen sofort.
+3. Unter **Konten** die Launcher verbinden, damit auch nicht installierte Spiele erscheinen.
+
+Die App ist nicht code-signiert. Windows SmartScreen fragt deshalb beim ersten Start nach: **Weitere Informationen → Trotzdem ausführen**.
+
+### Steam Web API Key
+
+1. <https://steamcommunity.com/dev/apikey> öffnen und anmelden.
+2. Als Domainname `localhost` eintragen (eine echte Domain ist nicht nötig), Bedingungen bestätigen, **Registrieren**.
+3. Anfrage in der Steam-App auf dem Handy bestätigen (Steam Guard Mobile Authenticator ist Pflicht).
+4. Den Key in GameHub unter **Konten → Steam** zusammen mit deinem Profil-Link einfügen.
+
+Das Steam-Konto darf nicht eingeschränkt sein, es müssen also mindestens 5 USD im Steam-Shop ausgegeben worden sein.
+
+## Selbst bauen
+
+Voraussetzungen: Windows 10/11 und [Node.js](https://nodejs.org) 20 oder neuer.
+
+```bash
+git clone https://github.com/schmavis777-hue/GameHub.git
+cd GameHub
+npm install
+npm start          # App starten
+npm run demo       # mit Beispieldaten (läuft auch auf macOS/Linux)
+npm test           # Scanner-Tests
+npm run dist       # Installer + portable .exe nach dist/
+```
+
+Oder einfach **`build.bat`** doppelklicken: installiert alles, führt `npm audit fix --force` und die Tests aus und baut die .exe.
+
+### Neue Version veröffentlichen
+
+Tag setzen und pushen, den Rest macht GitHub Actions (`.github/workflows/release.yml`):
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+Danach liegen Installer und portable .exe automatisch unter Releases.
+
+## Werbeseite (Netlify)
+
+Die Landingpage liegt in [`website/`](website/) und ist reines HTML/CSS ohne Build-Schritt, mit selbst gehosteten Schriften (keine Google-Server).
+
+- **Mit GitHub verbinden:** In Netlify **Add new site → Import an existing project → GitHub → GameHub**. Die `netlify.toml` setzt den Veröffentlichungsordner auf `website`, sonst ist nichts einzustellen.
+- **Ohne GitHub:** Den Ordner `website` auf <https://app.netlify.com/drop> ziehen.
+
+![Werbeseite](docs/website.png)
+
+## Wie es funktioniert
+
+| | Installierte Spiele | Konto |
+|---|---|---|
+| Steam | `libraryfolders.vdf`, `appmanifest_*.acf` | Steam Web API (offiziell). Familie über `IFamilyGroupsService`. Versteckte Spiele aus `userdata/…/cloud-storage-namespace-1.json` |
+| Epic | Manifeste in `C:\ProgramData\Epic\…\Manifests` | Epic-Login wie Heroic/Legendary (inoffiziell) |
+| GOG | Registry `GOG.com\Games` + `goggame-<id>.info` | gog.com-Sitzung (inoffiziell) |
+| EA | Uninstall-Einträge + `__Installer\installerdata.xml` | Anmeldung wie die EA app (PKCE + pc_sign), GraphQL (inoffiziell) |
+| Ubisoft | Registry `Ubisoft\Launcher\Installs` | Ubisoft-Connect-Sitzung (inoffiziell) |
+
+Gestartet und installiert wird über die Protokoll-Links der Launcher (`steam://`, `com.epicgames.launcher://`, `goggalaxy://`, `origin2://`, `uplay://`).
+
+Die EA- und Ubisoft-Anbindung folgt den Open-Source-Integrationen für GOG Galaxy ([galaxy-integration-ead](https://github.com/BellezaEmporium/galaxy-integration-ead), [galaxy-integration-uplay](https://github.com/melcom-creations/galaxy-integration-uplay)). Die Epic-Anbindung folgt [Legendary](https://github.com/derrod/legendary)/[Heroic](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher). Die dort verwendeten Client-Kennungen der offiziellen Launcher sind öffentlich bekannt und auch in diesem Repository enthalten.
+
+### Datenschutz
+
+- Anmeldedaten (Steam-Key, Tokens) werden mit Windows DPAPI verschlüsselt in `%APPDATA%\GameHub\gamehub.json` gespeichert.
+- Passwörter gibst du nur auf den Original-Anmeldeseiten der Anbieter ein. GameHub sieht sie nicht.
+- Bezahlt wird direkt im jeweiligen Shop. GameHub sieht und speichert keine Zahlungsdaten.
+- Fehler werden lokal in `%APPDATA%\GameHub\gamehub.log` protokolliert. Unter **Einstellungen → Diagnose** lässt sich ein Bericht mit geschwärzten Tokens erstellen.
+
+## Projektstruktur
+
+```
+src/main.js            Fenster, IPC, Library zusammenführen, Sync
+src/preload.js         sichere Brücke zur Oberfläche
+src/shop.js            Shop-Fenster mit Kauf-Erkennung
+src/store.js           Einstellungen, Konten, Favoriten (verschlüsselt)
+src/covers.js          Cover-Suche über den Steam-Shop
+src/i18n-main.js       englische Meldungen des Hauptprozesses
+src/scanners/          steam, epic, gog, ea, ubisoft, vdf
+src/accounts/          steam, steamFamily, epic, gog, ea (+ eaPcSign), ubisoft
+renderer/              Oberfläche (HTML/CSS/JS ohne Framework), i18n.js, shop.*
+website/               Werbeseite für Netlify
+test/                  Scanner-Tests
+build.bat              Ein-Klick-Build für Windows
+```
+
+## Tastenkürzel
+
+| Kürzel | Funktion |
+|---|---|
+| <kbd>Strg</kbd>+<kbd>F</kbd> | Suche |
+| <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>H</kbd> | Versteckte Spiele ein- und ausblenden |
+| <kbd>Esc</kbd> | Detailfenster schliessen |
+
+## Bekannte Grenzen
+
+- EA und Ubisoft haben keine offizielle Schnittstelle für Bibliotheken. Ändern sie etwas, kann die Anmeldung zeitweise ausfallen.
+- Für die Steam-Familienbibliothek braucht es ein Web-Token aus dem Steam-Shop. Steam hat im Dezember 2026 den bisherigen Weg dorthin geändert.
+- Updates erkennt GameHub nur bei Steam und Epic selbst. Bei den anderen prüft der Launcher beim Start.
+
+## Rechtliches
+
+GameHub ist ein privates Open-Source-Projekt unter der [MIT-Lizenz](LICENSE). Es steht in keiner Verbindung zu Valve, Epic Games, CD PROJEKT (GOG), Electronic Arts oder Ubisoft. Alle Marken gehören ihren Inhabern. Die Nutzung inoffizieller Schnittstellen erfolgt auf eigenes Risiko und kann den Nutzungsbedingungen der Anbieter widersprechen.
+
+Schriften der Webseite: Bricolage Grotesque und Atkinson Hyperlegible, beide unter der SIL Open Font License (siehe `website/fonts/`).
+
+---
+
+## English
+
+**GameHub** is a free, open-source Windows launcher that puts your games from Steam, Epic Games, GOG, EA app and Ubisoft Connect into one library. Launch, install, update and shop from one place. The UI is available in English (switch at the bottom of the sidebar).
+
+- **Download:** [latest release](https://github.com/schmavis777-hue/GameHub/releases/latest). Installer or portable .exe.
+- **Build:** `npm install && npm run dist`, or double-click `build.bat`.
+- **Release:** push a tag like `v0.2.0` and GitHub Actions builds and attaches the .exe files.
+- **Website:** `website/` deploys to Netlify as is (`netlify.toml` included).
+
+EA and Ubisoft library sync uses unofficial interfaces and may break when those services change. Not affiliated with Valve, Epic Games, GOG, Electronic Arts or Ubisoft.

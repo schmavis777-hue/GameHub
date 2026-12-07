@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'">
+  <title>GameHub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img class="brand-mark" src="icon.png" alt="">GameHub</div>
+    <nav id="nav">
+      <div class="nav-label" data-i18n="library">Bibliothek</div>
+      <button class="nav-item" data-view="all"><span class="dot dot-all"></span><span data-i18n="allGames">Alle Spiele</span><span class="count" data-count="all"></span></button>
+      <button class="nav-item" data-view="favorites"><span class="dot dot-fav"></span><span data-i18n="favorites">Favoriten</span><span class="count" data-count="favorites"></span></button>
+      <div class="nav-label" data-i18n="launchers">Launcher</div>
+      <button class="nav-item" data-view="steam"><span class="dot dot-steam"></span>Steam<span class="count" data-count="steam"></span></button>
+      <button class="nav-item" data-view="epic"><span class="dot dot-epic"></span>Epic Games<span class="count" data-count="epic"></span></button>
+      <button class="nav-item" data-view="gog"><span class="dot dot-gog"></span>GOG<span class="count" data-count="gog"></span></button>
+      <button class="nav-item" data-view="ea"><span class="dot dot-ea"></span>EA app<span class="count" data-count="ea"></span></button>
+      <button class="nav-item" data-view="ubisoft"><span class="dot dot-ubisoft"></span>Ubisoft Connect<span class="count" data-count="ubisoft"></span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item shop-item" data-shop="any"><span class="shop-icon">🛒</span><span data-i18n="shop">Shop</span><span class="count">↗</span></button>
+      <button class="nav-item" data-view="accounts" data-i18n="accounts">Konten</button>
+      <button class="nav-item" data-view="settings" data-i18n="settings">Einstellungen</button>
+      <div class="segmented lang-quick">
+        <button data-act="setLang" data-lang="de">DE</button>
+        <button data-act="setLang" data-lang="en">EN</button>
+      </div>
+      <div id="demo-badge" class="demo-badge" data-i18n="demoMode" hidden>Demo-Modus</div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar" id="topbar">
+      <div class="search">
+        <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Spiele durchsuchen …" autocomplete="off">
+      </div>
+      <div class="segmented" id="filter">
+        <button data-filter="all" class="active" data-i18n="filterAll">Alle</button>
+        <button data-filter="installed" data-i18n="filterInstalled">Installiert</button>
+        <button data-filter="notinstalled" data-i18n="filterNotInstalled">Nicht installiert</button>
+      </div>
+      <select id="sort" aria-label="Sort">
+        <option value="title" data-i18n="sortTitle">A–Z</option>
+        <option value="recent" data-i18n="sortRecent">Zuletzt gespielt</option>
+        <option value="size" data-i18n="sortSize">Grösse</option>
+      </select>
+      <button class="pill hidden-indicator" id="hidden-indicator" data-act="toggleHidden" data-i18n="hiddenVisible" title="Ctrl+Shift+H" hidden>Versteckte sichtbar ✕</button>
+      <button class="icon-btn" id="refresh" data-i18n-title="refreshTitle" title="Bibliothek aktualisieren">↻</button>
+    </header>
+    <section id="content" class="content"></section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true"></aside>
+  <div id="toast" class="toast"></div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
