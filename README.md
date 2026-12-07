@@ -84,7 +84,7 @@ Danach liegen Installer und portable .exe automatisch unter Releases.
 
 ## Werbeseite (Netlify)
 
-Die Landingpage liegt in [`website/`](website/) und ist reines HTML/CSS ohne Build-Schritt, mit selbst gehosteten Schriften (keine Google-Server).
+Die Landingpage liegt in [`website/`](website/) und ist reines HTML/CSS ohne Build-Schritt, mit selbst gehosteten Schriften (keine Google-Server). Sie ist **zweisprachig (Deutsch/Englisch)**: Schalter oben rechts, automatische Erkennung der Browsersprache, direkte Links mit `?lang=de` bzw. `?lang=en`. Deutsch steht im HTML und funktioniert auch ohne JavaScript, Englisch kommt aus `website/i18n.js`.
 
 - **Mit GitHub verbinden:** In Netlify **Add new site → Import an existing project → GitHub → GameHub**. Die `netlify.toml` setzt den Veröffentlichungsordner auf `website`, sonst ist nichts einzustellen.
 - **Ohne GitHub:** Den Ordner `website` auf <https://app.netlify.com/drop> ziehen.
@@ -158,6 +158,6 @@ Schriften der Webseite: Bricolage Grotesque und Atkinson Hyperlegible, beide unt
 - **Download:** [latest release](https://github.com/schmavis777-hue/GameHub/releases/latest). Installer or portable .exe.
 - **Build:** `npm install && npm run dist`, or double-click `build.bat`.
 - **Release:** push a tag like `v0.2.0` and GitHub Actions builds and attaches the .exe files.
-- **Website:** `website/` deploys to Netlify as is (`netlify.toml` included).
+- **Website:** `website/` deploys to Netlify as is (`netlify.toml` included). It is bilingual (English/German) with a switch in the header, browser-language detection and `?lang=en` links.
 
 EA and Ubisoft library sync uses unofficial interfaces and may break when those services change. Not affiliated with Valve, Epic Games, GOG, Electronic Arts or Ubisoft.
