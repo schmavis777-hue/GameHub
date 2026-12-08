@@ -15,5 +15,6 @@ jobs:
           node-version: 20
       # Die Scanner-Tests brauchen kein Electron, daher ohne npm install
       - run: node test/scanners.test.js
+      - run: node test/minecraft.test.js
       - name: Syntax aller Dateien prüfen
         run: for f in src/*.js src/*/*.js renderer/*.js; do node --check "$f"; done

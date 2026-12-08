@@ -1,13 +1,13 @@
 {
   "name": "gamehub",
   "productName": "GameHub",
-  "version": "0.1.0",
-  "description": "Ein Launcher für Steam, Epic Games, GOG, EA app und Ubisoft Connect",
+  "version": "0.2.0",
+  "description": "Ein Launcher für Steam, Epic Games, GOG, EA app, Ubisoft Connect und Minecraft",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
     "demo": "electron . --demo",
-    "test": "node test/scanners.test.js",
+    "test": "node test/scanners.test.js && node test/minecraft.test.js",
     "dist": "electron-builder --win --x64",
     "pack": "electron-builder --win --x64 --dir"
   },
@@ -75,6 +75,7 @@
     "ea-app",
     "ubisoft-connect",
     "electron",
-    "windows"
+    "windows",
+    "minecraft"
   ]
 }

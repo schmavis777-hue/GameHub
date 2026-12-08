@@ -18,6 +18,9 @@ const demo = require('./demo');
 const { applyCovers } = require('./covers');
 const shop = require('./shop');
 const { translateError } = require('./i18n-main');
+const mc = require('./minecraft/core');
+const mcAuth = require('./minecraft/auth');
+const { translateMc } = require('./minecraft/i18n');
 
 const lang = () => (store.load().settings.lang === 'en' ? 'en' : 'de');
 const tr = (de, en) => (lang() === 'en' ? en : de);
@@ -115,6 +118,16 @@ async function buildLibrary() {
     const local = data.lastPlayed[g.id];
     if (local && local > (g.lastPlayed || 0)) g.lastPlayed = local;
   }
+  // Minecraft-Profile (Schmavis) als Spiele in der Bibliothek
+  for (const p of (DEMO ? demo.minecraft() : mc.loadProfiles())) {
+    map.set(`minecraft:${p.id}`, {
+      id: `minecraft:${p.id}`, platform: 'minecraft', key: p.id, title: p.name,
+      mcVersion: p.gameVersion, mcLoader: p.loader, installed: true, owned: true,
+      installPath: p.gameDir, lastPlayed: Math.max(p.lastPlayed || 0, data.lastPlayed[`minecraft:${p.id}`] || 0) || null,
+      favorite: data.favorites.includes(`minecraft:${p.id}`), hidden: data.hidden.includes(`minecraft:${p.id}`),
+    });
+  }
+
   // Epic: fällige Updates über die Versionsliste erkennen
   const epicVersions = data.epicVersions || {};
   for (const g of map.values()) {
@@ -247,6 +260,107 @@ async function syncUbisoft() {
   });
 }
 
+// ---------- Minecraft (Schmavis) ----------
+const mcSend = (channel, msg) => { if (win && !win.isDestroyed()) win.webContents.send(channel, translateMc(msg, lang())); };
+mc.setProgress((msg) => mcSend('mc:progress', msg));
+
+// Anmeldung verschlüsselt in GameHub; einmalige Übernahme aus dem Schmavis Client (account.json)
+function mcLoadAccount() {
+  const saved = store.load().minecraft && store.load().minecraft.account;
+  if (saved) { try { return JSON.parse(store.decrypt(saved)); } catch { return null; } }
+  try {
+    const legacy = JSON.parse(fs.readFileSync(path.join(mc.baseDir(), 'account.json'), 'utf8'));
+    if (legacy && legacy.username && legacy.refreshToken) { mcSaveAccount(legacy); return legacy; }
+  } catch { /* kein Schmavis-Konto */ }
+  return null;
+}
+function mcSaveAccount(acc) {
+  store.update((d) => { d.minecraft = { ...(d.minecraft || {}), account: acc ? store.encrypt(JSON.stringify(acc)) : null }; });
+}
+const mcValid = () => mcAuth.validAccount(mcLoadAccount, mcSaveAccount);
+
+let mcLaunching = false;
+async function mcLaunch(profileId, offlineName) {
+  if (mcLaunching) throw new Error('Minecraft wird bereits vorbereitet.');
+  const p = mc.getProfile(profileId);
+  if (mc.running.has(p.id)) throw new Error('Minecraft läuft bereits.');
+  mcLaunching = true;
+  try {
+    let account;
+    let offline = false;
+    const acc = mcLoadAccount();
+    const name = offlineName || (!acc ? (store.load().minecraft || {}).offlineName : null);
+    if (name) {
+      const n = String(name).trim();
+      if (!/^[A-Za-z0-9_]{1,16}$/.test(n)) throw new Error('Offline-Spielername: 1 bis 16 Zeichen, nur A-Z, 0-9 und _ erlaubt.');
+      account = { username: n, uuid: mc.offlineUuid(n), accessToken: '0' };
+      offline = true;
+    } else {
+      mcSend('mc:progress', 'Microsoft-Anmeldung wird geprüft…');
+      account = await mcValid();
+    }
+    const result = await mc.prepareAndLaunch(p, account, offline, (message, failed) => {
+      mcSend('mc:exited', message);
+      if (failed) log('Minecraft', message);
+      if (win && !win.isDestroyed()) win.webContents.send('library:changed');
+    });
+    store.update((d) => { d.lastPlayed[`minecraft:${p.id}`] = Date.now(); });
+    return translateMc(offline ? `${result} Offline-Modus: Einzelspieler verfügbar; Online-Server funktionieren damit nicht.` : result, lang());
+  } finally {
+    mcLaunching = false;
+  }
+}
+
+const mcT = (fn) => async (...args) => translateMc(await fn(...args), lang());
+handle('mc:state', () => {
+  const acc = mcLoadAccount();
+  return {
+    profiles: DEMO ? demo.minecraft() : mc.loadProfiles().map((p) => ({ ...p, managed: mc.isManaged(p.gameDir) })),
+    account: acc ? { name: acc.username, uuid: acc.uuid } : null,
+    offlineName: (store.load().minecraft || {}).offlineName || 'Player',
+    running: [...mc.running.keys()],
+    launching: mcLaunching,
+    baseDir: mc.baseDir(),
+  };
+});
+handle('mc:createProfile', (input) => {
+  if (!input || !String(input.name || '').trim()) throw new Error('Profil-Name fehlt.');
+  const p = mc.createProfile({ ...input, name: String(input.name).trim() });
+  if (win && !win.isDestroyed()) win.webContents.send('library:changed');
+  return p;
+});
+handle('mc:removeProfile', mcT(async (id, deleteFiles) => {
+  const msg = await mc.removeProfile(id, deleteFiles);
+  if (win && !win.isDestroyed()) win.webContents.send('library:changed');
+  return msg;
+}));
+handle('mc:versions', () => mc.getMinecraftVersions());
+handle('mc:fabricVersions', () => mc.getFabricLoaderVersions());
+handle('mc:search', (query, kind, profileId) => {
+  const p = profileId ? mc.getProfile(profileId) : { gameVersion: '1.21.1', loader: 'fabric' };
+  return mc.searchModrinth(query, kind, p.gameVersion, p.loader);
+});
+handle('mc:projectVersions', (projectId, profileId, kind) => {
+  const p = mc.getProfile(profileId);
+  return mc.getProjectVersions(projectId, p.gameVersion, kind === 'mod' ? p.loader : 'vanilla');
+});
+handle('mc:install', mcT((projectId, profileId, versionId) => mc.installProject(projectId, profileId, versionId)));
+handle('mc:installLoader', mcT((profileId) => mc.installLoader(profileId)));
+handle('mc:launch', (profileId, offlineName) => mcLaunch(profileId, offlineName));
+handle('mc:login', async () => {
+  const acc = await mcAuth.login((url) => shell.openExternal(url));
+  mcSaveAccount(acc);
+  return acc.username;
+});
+handle('mc:logout', () => { mcSaveAccount(null); return true; });
+handle('mc:skin', async () => mcAuth.getSkin(await mcValid()));
+handle('mc:uploadSkin', mcT(async (data, variant) => mcAuth.uploadSkin(await mcValid(), data, variant)));
+handle('mc:setOfflineName', (name) => {
+  store.update((d) => { d.minecraft = { ...(d.minecraft || {}), offlineName: String(name || '').slice(0, 16) }; });
+  return true;
+});
+handle('mc:openFolder', (profileId) => (DEMO ? { demo: true } : shell.openPath(mc.getProfile(profileId).gameDir)));
+
 // ---------- Shop & automatische Übernahme von Käufen ----------
 const SYNC = { steam: () => syncSteam(), epic: () => syncEpic(), gog: () => syncGog(), ea: () => syncEa(), ubisoft: () => syncUbisoft() };
 
@@ -300,7 +414,7 @@ function handle(channel, fn) {
     catch (err) {
       log(`IPC ${channel}:`, err);
       const msg = err.name === 'TimeoutError' || err.name === 'AbortError' ? 'Zeitüberschreitung – keine Antwort vom Server.' : err.message || String(err);
-      return { ok: false, error: translateError(msg, lang()) };
+      return { ok: false, error: translateMc(translateError(msg, lang()), lang()) };
     }
   });
 }
@@ -309,6 +423,7 @@ handle('library:get', buildLibrary);
 handle('game:launch', async (id) => {
   const g = game(id);
   store.update((d) => { d.lastPlayed[id] = Date.now(); });
+  if (g.platform === 'minecraft') return { mc: await mcLaunch(g.key) };
   if (g.launchUri) return openUri(g.launchUri);
   if (g.launchExec) return runExec(g.launchExec);
   if (g.exePath && !DEMO) return shell.openPath(g.exePath);
@@ -398,6 +513,11 @@ handle('app:diagnose', async () => {
       add('Bibliothek abrufen: OK –', g.length, 'Spiele');
     } catch (e) { add('Fehler:', e.message); }
   } else add('Nicht (neu) angemeldet – unter Konten → EA anmelden.');
+  add('');
+  add('== Minecraft (Schmavis) ==');
+  add('Datenordner:', mc.baseDir());
+  add('Profile:', mc.loadProfiles().map((p) => `${p.name} (${p.gameVersion} ${p.loader})`).join(', ') || 'keine');
+  add('Microsoft-Konto:', mcLoadAccount() ? 'angemeldet' : 'nicht angemeldet');
   add('');
   add('== Letzte Log-Einträge ==');
   try {

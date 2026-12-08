@@ -3,7 +3,8 @@
 <h1 align="center">GameHub</h1>
 
 <p align="center">
-  Alle PC-Spiele aus <b>Steam, Epic Games, GOG, EA app und Ubisoft Connect</b> in einer Bibliothek.<br>
+  Alle PC-Spiele aus <b>Steam, Epic Games, GOG, EA app und Ubisoft Connect</b> in einer Bibliothek,<br>
+  dazu ein eingebauter <b>Minecraft-Launcher</b> (Schmavis) mit Profilen, Mods und Skins.<br>
   Starten, installieren, aktualisieren und einkaufen von einem Ort aus. Für Windows, kostenlos, Open Source.
 </p>
 
@@ -23,6 +24,7 @@
 - **Steam-Familienbibliothek** mit eigenem Schild für geteilte Spiele.
 - **Versteckte Steam-Spiele** bleiben versteckt. <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>H</kbd> zeigt sie an.
 - **Cover für alle Spiele.** Wo ein Launcher keine Bilder liefert, sucht GameHub sie im Steam-Shop.
+- **Minecraft inklusive** (siehe unten): Profile, Mod-Loader, Modrinth, Microsoft-Anmeldung, Skins, Offline-Modus.
 - **Deutsch und Englisch**, umschaltbar in der Seitenleiste.
 - Weiterspielen-Leiste, Favoriten, Suche, Filter, Sortierung, Spiele ausblenden, Diagnose.
 
@@ -35,8 +37,27 @@
 | GOG | ✓ | ✓ mit Anmeldung | ✓ auch ohne Galaxy | über GOG Galaxy | über GOG Galaxy |
 | EA app | ✓ | inoffiziell | ✓ | über die EA app | beim Start |
 | Ubisoft Connect | ✓ | inoffiziell | ✓ | ✓ | beim Start |
+| Minecraft (Schmavis) | deine Profile | mit Microsoft-Konto | ✓ auch offline | Java + Minecraft automatisch | Mods über Modrinth |
 
 Die Launcher selbst müssen installiert bleiben. GameHub steuert sie nur, Kopierschutz, Downloads und Cloud-Spielstände bleiben bei ihnen.
+
+## Minecraft (Schmavis)
+
+GameHub enthält den [Schmavis Client](https://github.com/schmavis777-hue/Schmavis-Client), einen Launcher für **Minecraft: Java Edition**. Er ist aus Rust/Tauri nach JavaScript portiert und in GameHub eingebaut. Seine Profile erscheinen in der Bibliothek neben allen anderen Spielen, den eigenen Bereich öffnest du links unter **Minecraft → Schmavis**.
+
+![Minecraft in GameHub](docs/screenshot-minecraft.png)
+
+- **Profile** für Vanilla, Fabric, Quilt, Forge und NeoForge, jedes mit eigenem Spielordner. Ein vorhandener `.minecraft`-Ordner lässt sich importieren.
+- **Keine Einrichtung:** Die passende Java-Version (8, 17, 21 oder 25, von Eclipse Adoptium), Minecraft, Bibliotheken und Assets werden beim ersten Start geladen.
+- **Entdecken:** Mods, Shader, Resourcepacks, Datapacks und Modpacks von [Modrinth](https://modrinth.com). Pflicht-Abhängigkeiten werden mitinstalliert. Bei `.mrpack`-Modpacks übernimmt GameHub Minecraft-Version und Loader automatisch ins Profil.
+- **Microsoft-Anmeldung** im normalen Browser (OAuth mit PKCE), bleibt gespeichert und wird automatisch erneuert. Die Anmeldung liegt verschlüsselt in GameHub.
+- **Skins** ansehen und hochladen (Classic/Slim) über die offizielle Minecraft-Profil-API.
+- **Offline-Modus** für Einzelspieler mit eigenem Spielernamen.
+- **Kompatibel mit dem Schmavis Client:** Gleicher Datenordner `%APPDATA%\SchmavisClient`. Vorhandene Profile und die Anmeldung werden übernommen.
+
+Unterschiede zum eigenständigen Schmavis Client: Die Oberfläche ist in GameHub integriert. Modpacks stellen das Profil selbst auf die richtige Version um. Die Anmeldung wird verschlüsselt gespeichert. ZIP-Archive entpackt GameHub ohne Zusatzpakete.
+
+Hinweis: Die Microsoft-Anmeldung nutzt die App-ID des Schmavis Client. Bis Mojang diese App-ID für die Minecraft-API freigegeben hat, kann die Anmeldung mit „Minecraft-Login: HTTP 403“ enden. Der Offline-Modus funktioniert unabhängig davon.
 
 ## Installation
 
@@ -121,11 +142,12 @@ src/shop.js            Shop-Fenster mit Kauf-Erkennung
 src/store.js           Einstellungen, Konten, Favoriten (verschlüsselt)
 src/covers.js          Cover-Suche über den Steam-Shop
 src/i18n-main.js       englische Meldungen des Hauptprozesses
+src/minecraft/         Schmavis: core (Profile, Java, Loader, Start), auth (Microsoft, Skins), zip, i18n
 src/scanners/          steam, epic, gog, ea, ubisoft, vdf
 src/accounts/          steam, steamFamily, epic, gog, ea (+ eaPcSign), ubisoft
-renderer/              Oberfläche (HTML/CSS/JS ohne Framework), i18n.js, shop.*
+renderer/              Oberfläche (HTML/CSS/JS ohne Framework), i18n.js, shop.*, minecraft.js
 website/               Werbeseite für Netlify
-test/                  Scanner-Tests
+test/                  Tests für Scanner und Minecraft
 build.bat              Ein-Klick-Build für Windows
 ```
 
@@ -145,7 +167,7 @@ build.bat              Ein-Klick-Build für Windows
 
 ## Rechtliches
 
-GameHub ist ein privates Open-Source-Projekt unter der [MIT-Lizenz](LICENSE). Es steht in keiner Verbindung zu Valve, Epic Games, CD PROJEKT (GOG), Electronic Arts oder Ubisoft. Alle Marken gehören ihren Inhabern. Die Nutzung inoffizieller Schnittstellen erfolgt auf eigenes Risiko und kann den Nutzungsbedingungen der Anbieter widersprechen.
+GameHub ist ein privates Open-Source-Projekt unter der [MIT-Lizenz](LICENSE). Es steht in keiner Verbindung zu Valve, Epic Games, CD PROJEKT (GOG), Electronic Arts, Ubisoft, Mojang oder Microsoft. Minecraft ist eine Marke von Mojang Synergies AB. Für Online-Spiel brauchst du eine Lizenz für Minecraft: Java Edition. Alle Marken gehören ihren Inhabern. Die Nutzung inoffizieller Schnittstellen erfolgt auf eigenes Risiko und kann den Nutzungsbedingungen der Anbieter widersprechen.
 
 Schriften der Webseite: Bricolage Grotesque und Atkinson Hyperlegible, beide unter der SIL Open Font License (siehe `website/fonts/`).
 
@@ -153,7 +175,7 @@ Schriften der Webseite: Bricolage Grotesque und Atkinson Hyperlegible, beide unt
 
 ## English
 
-**GameHub** is a free, open-source Windows launcher that puts your games from Steam, Epic Games, GOG, EA app and Ubisoft Connect into one library. Launch, install, update and shop from one place. The UI is available in English (switch at the bottom of the sidebar).
+**GameHub** is a free, open-source Windows launcher that puts your games from Steam, Epic Games, GOG, EA app and Ubisoft Connect into one library, with a built-in Minecraft: Java Edition launcher (Schmavis) for profiles, mod loaders, Modrinth mods, Microsoft sign-in, skins and offline play. Launch, install, update and shop from one place. The UI is available in English (switch at the bottom of the sidebar).
 
 - **Download:** [latest release](https://github.com/schmavis777-hue/GameHub/releases/latest). Installer or portable .exe.
 - **Build:** `npm install && npm run dist`, or double-click `build.bat`.

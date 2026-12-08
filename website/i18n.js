@@ -3,17 +3,18 @@
 (function () {
   const EN = {
     pageTitle: 'GameHub – all your PC games on one shelf',
-    pageDescription: 'GameHub shows your games from Steam, Epic Games, GOG, EA app and Ubisoft Connect in one library. Launch, install, update and shop – free and open source for Windows.',
+    pageDescription: 'GameHub shows your games from Steam, Epic Games, GOG, EA app and Ubisoft Connect in one library – with a built-in Minecraft launcher. Launch, install, update and shop, free and open source for Windows.',
     skip: 'Skip to content',
     home: 'GameHub home',
     navLabel: 'Site navigation',
     langLabel: 'Language',
     navFeatures: 'Features',
+    navMinecraft: 'Minecraft',
     navLaunchers: 'Launchers',
     navInstall: 'Get started',
-    heroLine1: 'Five launchers.',
+    heroLine1: 'Six launchers.',
     heroLine2: 'One shelf.',
-    heroLead: 'GameHub pulls your games from Steam, Epic Games, GOG, the EA app and Ubisoft Connect into one library. You launch, install and update them from one place.',
+    heroLead: 'GameHub pulls your games from Steam, Epic Games, GOG, the EA app and Ubisoft Connect into one library, with Minecraft, mods and profiles included. You launch, install and update everything from one place.',
     ctaDownload: 'Download for Windows',
     ctaSub: 'Free, Windows 10 and 11',
     ctaSource: 'View the source on GitHub',
@@ -32,6 +33,18 @@
     feat4P: 'Games shared by your Steam family get their own badge. What you’ve hidden in Steam stays hidden here too, until you press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd>.',
     feat5Title: 'A cover for every game',
     feat5P: 'Where a launcher doesn’t provide artwork, GameHub finds the right cover itself. The app speaks English and German.',
+    mcTitle: 'Minecraft comes included',
+    mcLead: 'GameHub includes the Schmavis launcher for Minecraft: Java Edition. Your profiles sit next to all your other games in the library, and one click starts them.',
+    mc1: '<strong>A profile for every style.</strong> Vanilla, Fabric, Quilt, Forge and NeoForge, each with its own game folder.',
+    mc2: '<strong>No setup.</strong> GameHub downloads the right Java version, Minecraft and every file on first launch by itself.',
+    mc3: '<strong>Mods in one click.</strong> Mods, shaders, resource packs and modpacks from Modrinth, with required dependencies installed automatically.',
+    mc4: '<strong>Your account, your skin.</strong> Sign in with Microsoft in your browser, upload skins directly, and play singleplayer offline too.',
+    mcNote: 'Already using Schmavis Client? GameHub picks up your profiles and your sign-in automatically.',
+    cProfiles: 'Your profiles',
+    cMicrosoft: 'With Microsoft account',
+    cYesOffline: 'Yes, even offline',
+    cAuto: 'Automatic',
+    cModrinth: 'Mods via Modrinth',
     storesTitle: 'What works with which launcher',
     storesLead: 'Straight answers: Steam, Epic and GOG are the most reliable. EA and Ubisoft offer no official interface for libraries, so signing in to them can stop working for a while. Installed games are always detected.',
     thLauncher: 'Launcher',
@@ -61,11 +74,11 @@
     fine1: '<strong>You still need the launchers.</strong> GameHub doesn’t replace them, it controls them. Steam, the EA app and the others must be installed for games to start.',
     fine2: '<strong>Your data stays with you.</strong> GameHub stores sign-ins and keys encrypted on your PC. You pay directly in each store, and GameHub never sees payment details.',
     fine3: '<strong>Open source.</strong> Every line is on GitHub. You can read what GameHub does and build the app yourself.',
-    footNote: 'GameHub is a private open-source project under the MIT license and is not affiliated with Valve, Epic Games, GOG, Electronic Arts or Ubisoft. All trademarks belong to their owners.',
+    footNote: 'GameHub is a private open-source project under the MIT license and is not affiliated with Valve, Epic Games, GOG, Electronic Arts, Ubisoft, Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB. All trademarks belong to their owners.',
     footReleases: 'All versions',
     footIssues: 'Report a bug',
   };
-  const SPINES_EN = ['Starfaring', 'Copperwood', 'Night Train', 'Iron Crown', 'Mountain Watch', 'Desert Radio', 'Deep Sea 9', 'Glass Tower', 'Mossland', 'Shadow Post', 'Lanterns', 'Red Signal', 'Radio Silence', 'Bridgeworks', 'Blue Hour', 'Comet Chase'];
+  const SPINES_EN = ['Starfaring', 'Copperwood', 'Night Train', 'Iron Crown', 'Mountain Watch', 'Desert Radio', 'Deep Sea 9', 'Glass Tower', 'Mossland', 'Shadow Post', 'Lanterns', 'Red Signal', 'Radio Silence', 'Bridgeworks', 'Blue Hour', 'Comet Chase', 'Cube World', 'Ore Vein'];
 
   const DE = {};
   const meta = (name) => document.querySelector(`meta[name="${name}"], meta[property="${name}"]`);

@@ -43,4 +43,12 @@ function owned() {
   ];
 }
 
-module.exports = { installed, owned };
+function minecraft() {
+  return [
+    { id: 'demo-fabric', name: 'Fabric 1.21.1', gameVersion: '1.21.1', loader: 'fabric', loaderVersion: '0.16.9', gameDir: 'C:\\Users\\Du\\AppData\\Roaming\\SchmavisClient\\instances\\fabric-1-21-1', createdAt: now - 20 * day, lastPlayed: now - 0.2 * day, managed: true },
+    { id: 'demo-vanilla', name: 'Vanilla', gameVersion: '1.21.4', loader: 'vanilla', loaderVersion: 'latest', gameDir: 'C:\\Users\\Du\\AppData\\Roaming\\SchmavisClient\\instances\\vanilla', createdAt: now - 40 * day, managed: true },
+    { id: 'demo-forge', name: 'Modpack Abenteuer', gameVersion: '1.20.1', loader: 'forge', loaderVersion: '47.3.0', gameDir: 'C:\\Users\\Du\\AppData\\Roaming\\.minecraft', createdAt: now - 60 * day, managed: false },
+  ];
+}
+
+module.exports = { installed, owned, minecraft };

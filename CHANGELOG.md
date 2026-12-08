@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 – 2026-12-08
+
+- **Minecraft (Schmavis) eingebaut:** der Schmavis Client, von Rust/Tauri nach JavaScript portiert
+  - Profile für Vanilla, Fabric, Quilt, Forge und NeoForge, Import vorhandener Ordner
+  - Automatischer Download von Java, Minecraft, Bibliotheken und Assets
+  - Modrinth: Mods, Shader, Resourcepacks, Datapacks, Modpacks mit Abhängigkeiten
+  - Modpacks stellen Minecraft-Version und Loader im Profil automatisch um
+  - Microsoft-Anmeldung (verschlüsselt gespeichert), Skins, Offline-Modus
+  - Übernimmt Profile und Anmeldung aus dem Schmavis Client
+  - Minecraft-Profile erscheinen in der Bibliothek und starten von dort
+- Werbeseite: Minecraft-Abschnitt, Tabelle und Regal erweitert (Deutsch/Englisch)
+- Tests für den Minecraft-Bereich
+
 ## 0.1.0 – 2026-12-07
 
 Erste Version.

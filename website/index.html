@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GameHub – alle deine PC-Spiele in einem Regal</title>
-  <meta name="description" content="GameHub zeigt deine Spiele von Steam, Epic Games, GOG, EA app und Ubisoft Connect in einer Bibliothek. Starten, installieren, aktualisieren und einkaufen – kostenlos und Open Source für Windows.">
+  <meta name="description" content="GameHub zeigt deine Spiele von Steam, Epic Games, GOG, EA app und Ubisoft Connect in einer Bibliothek – mit eingebautem Minecraft-Launcher. Starten, installieren, aktualisieren und einkaufen, kostenlos und Open Source für Windows.">
   <meta property="og:title" content="GameHub – alle deine PC-Spiele in einem Regal">
-  <meta property="og:description" content="Steam, Epic Games, GOG, EA app und Ubisoft Connect in einer Bibliothek. Kostenlos und Open Source für Windows.">
+  <meta property="og:description" content="Steam, Epic Games, GOG, EA app, Ubisoft Connect und Minecraft in einer Bibliothek. Kostenlos und Open Source für Windows.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#DDE3FF">
   <link rel="icon" type="image/png" href="icon.png">
@@ -23,6 +23,7 @@
     <a class="logo" href="#" data-i18n-aria="home" aria-label="GameHub Startseite"><img src="icon.png" alt="" width="32" height="32">GameHub</a>
     <nav data-i18n-aria="navLabel" aria-label="Seitennavigation">
       <a href="#koennen" data-i18n="navFeatures">Funktionen</a>
+      <a href="#minecraft" data-i18n="navMinecraft">Minecraft</a>
       <a href="#launcher" data-i18n="navLaunchers">Launcher</a>
       <a href="#start" data-i18n="navInstall">Installation</a>
       <a class="nav-gh" href="https://github.com/schmavis777-hue/GameHub">GitHub</a>
@@ -36,10 +37,10 @@
   <main id="inhalt">
     <section class="hero">
       <h1 class="hero-title">
-        <span class="line" data-i18n="heroLine1">Fünf Launcher.</span>
+        <span class="line" data-i18n="heroLine1">Sechs Launcher.</span>
         <span class="line big" data-i18n="heroLine2">Ein Regal.</span>
       </h1>
-      <p class="hero-lead" data-i18n="heroLead">GameHub holt deine Spiele aus Steam, Epic Games, GOG, der EA app und Ubisoft Connect in eine Bibliothek. Du startest, installierst und aktualisierst sie von einem Ort aus.</p>
+      <p class="hero-lead" data-i18n="heroLead">GameHub holt deine Spiele aus Steam, Epic Games, GOG, der EA app und Ubisoft Connect in eine Bibliothek, und Minecraft mit Mods und Profilen gleich dazu. Du startest, installierst und aktualisierst alles von einem Ort aus.</p>
 
       <div class="shelf" aria-hidden="true">
         <div class="pile" data-store="steam" style="--n:5">
@@ -56,6 +57,9 @@
         </div>
         <div class="pile" data-store="ubisoft" style="--n:3">
           <i style="--h:100%" data-spine>Brückenbau</i><i style="--h:88%" data-spine>Blaue Stunde</i><i style="--h:80%" data-spine>Kometenjagd</i>
+        </div>
+        <div class="pile" data-store="minecraft" style="--n:2">
+          <i style="--h:90%" data-spine>Würfelwelt</i><i style="--h:82%" data-spine>Erzader</i>
         </div>
         <div class="plank"></div>
       </div>
@@ -118,6 +122,27 @@
       </ul>
     </section>
 
+    <section class="mc" id="minecraft" aria-labelledby="mc-titel">
+      <div class="mc-inner">
+        <div class="mc-copy">
+          <h2 id="mc-titel" data-i18n="mcTitle">Minecraft ist gleich mit dabei</h2>
+          <p class="section-lead" data-i18n="mcLead">GameHub enthält den Schmavis-Launcher für Minecraft: Java Edition. Deine Profile stehen neben allen anderen Spielen in der Bibliothek, und ein Klick startet sie.</p>
+          <ul class="mc-list">
+            <li data-i18n-html="mc1"><strong>Profile für jeden Stil.</strong> Vanilla, Fabric, Quilt, Forge und NeoForge, jedes mit eigenem Spielordner.</li>
+            <li data-i18n-html="mc2"><strong>Keine Einrichtung.</strong> Die passende Java-Version, Minecraft und alle Dateien lädt GameHub beim ersten Start selbst.</li>
+            <li data-i18n-html="mc3"><strong>Mods mit einem Klick.</strong> Mods, Shader, Resourcepacks und Modpacks von Modrinth, nötige Abhängigkeiten kommen automatisch mit.</li>
+            <li data-i18n-html="mc4"><strong>Dein Konto, dein Skin.</strong> Anmeldung mit Microsoft im Browser, Skins direkt hochladen, Einzelspieler auch offline.</li>
+          </ul>
+          <p class="mc-note" data-i18n="mcNote">Schon den Schmavis Client benutzt? GameHub übernimmt deine Profile und deine Anmeldung automatisch.</p>
+        </div>
+        <div class="mc-art" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <i></i><i></i><i></i>
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+
     <section class="stores" id="launcher" aria-labelledby="launcher-titel">
       <h2 id="launcher-titel" data-i18n="storesTitle">Was mit welchem Launcher geht</h2>
       <p class="section-lead" data-i18n="storesLead">Ehrlich aufgeschlüsselt: Steam, Epic und GOG sind die verlässlichsten. EA und Ubisoft bieten keine offizielle Schnittstelle für Bibliotheken, deshalb kann deren Anmeldung zeitweise ausfallen. Installierte Spiele erkennt GameHub immer.</p>
@@ -139,6 +164,7 @@
             <tr><th scope="row"><em class="d gog"></em>GOG</th><td class="y" data-i18n="cYes">Ja</td><td class="y" data-i18n="cSignIn">Mit Anmeldung</td><td class="y" data-i18n="cYesNoGalaxy">Ja, auch ohne Galaxy</td><td class="p" data-i18n="cViaGalaxy">Über GOG Galaxy</td><td class="p" data-i18n="cViaGalaxy">Über GOG Galaxy</td></tr>
             <tr><th scope="row"><em class="d ea"></em>EA app</th><td class="y" data-i18n="cYes">Ja</td><td class="p" data-i18n="cUnofficial">Inoffiziell</td><td class="y" data-i18n="cYes">Ja</td><td class="p" data-i18n="cViaEa">Über die EA app</td><td class="p" data-i18n="cOnLaunch">Beim Start</td></tr>
             <tr><th scope="row"><em class="d ubisoft"></em>Ubisoft Connect</th><td class="y" data-i18n="cYes">Ja</td><td class="p" data-i18n="cUnofficial">Inoffiziell</td><td class="y" data-i18n="cYes">Ja</td><td class="y" data-i18n="cYes">Ja</td><td class="p" data-i18n="cOnLaunch">Beim Start</td></tr>
+            <tr><th scope="row"><em class="d minecraft"></em>Minecraft</th><td class="y" data-i18n="cProfiles">Deine Profile</td><td class="y" data-i18n="cMicrosoft">Mit Microsoft-Konto</td><td class="y" data-i18n="cYesOffline">Ja, auch offline</td><td class="y" data-i18n="cAuto">Automatisch</td><td class="y" data-i18n="cModrinth">Mods über Modrinth</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,7 +202,7 @@
   </main>
 
   <footer class="foot">
-    <p data-i18n="footNote">GameHub ist ein privates Open-Source-Projekt unter MIT-Lizenz und steht in keiner Verbindung zu Valve, Epic Games, GOG, Electronic Arts oder Ubisoft. Alle Marken gehören ihren Inhabern.</p>
+    <p data-i18n="footNote">GameHub ist ein privates Open-Source-Projekt unter MIT-Lizenz und steht in keiner Verbindung zu Valve, Epic Games, GOG, Electronic Arts, Ubisoft, Mojang oder Microsoft. Minecraft ist eine Marke von Mojang Synergies AB. Alle Marken gehören ihren Inhabern.</p>
     <p><a href="https://github.com/schmavis777-hue/GameHub">GitHub</a> <a href="https://github.com/schmavis777-hue/GameHub/releases" data-i18n="footReleases">Alle Versionen</a> <a href="https://github.com/schmavis777-hue/GameHub/issues" data-i18n="footIssues">Fehler melden</a></p>
   </footer>
 </body>

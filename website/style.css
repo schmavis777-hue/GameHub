@@ -248,3 +248,31 @@ td.p::before { border: 2px solid var(--ink); width: 9px; height: 9px; box-sizing
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--sky); }
 .lang button:focus-visible { outline-offset: -4px; outline-color: var(--cart); }
 @media (max-width: 900px) { .top nav { gap: 16px; } }
+
+/* Minecraft-Abschnitt */
+:root { --mc: #62C46E; --mc-dirt: #8B5A2B; --mc-violet: #8C65FF; }
+.pile[data-store="minecraft"] i { --c: var(--mc); }
+.pile[data-store="minecraft"] { --dx: 190px; --dy: -140px; animation-delay: .65s; }
+.d.minecraft { background: var(--mc); }
+.mc { background: var(--sky-deep); padding: 112px 0; }
+.mc-inner { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1.25fr .75fr; gap: 64px; align-items: center; }
+.mc-copy h2 { max-width: 16ch; }
+.mc-list { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 18px; }
+.mc-list li { padding-left: 28px; position: relative; color: var(--ink-soft); max-width: 58ch; }
+.mc-list li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 14px; border-radius: 2px;
+  background: linear-gradient(var(--mc) 0 40%, var(--mc-dirt) 40% 100%); }
+.mc-list strong { color: var(--ink); }
+.mc-note { margin-top: 28px; font-weight: 700; color: var(--ink); max-width: 58ch; }
+/* Blockwand: drei mal drei Blöcke, einer in Schmavis-Violett */
+.mc-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; transform: rotate(-6deg); max-width: 340px; justify-self: center; }
+.mc-art i { aspect-ratio: 1; border-radius: 8px; border: 2px solid var(--ink);
+  background: linear-gradient(var(--mc) 0 30%, var(--mc-dirt) 30% 100%);
+  box-shadow: inset -10px -10px 0 rgb(0 0 0 / .16), 5px 5px 0 var(--ink); }
+.mc-art i:nth-child(5) { background: var(--mc-violet); }
+.mc-art i:nth-child(7), .mc-art i:nth-child(9) { background: #9A9AA3; }
+@media (max-width: 900px) {
+  .mc-inner { grid-template-columns: 1fr; gap: 48px; }
+  .mc-art { max-width: 220px; }
+}
+.mc-art { width: 100%; }
+.mc-art i { min-width: 0; }

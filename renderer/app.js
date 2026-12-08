@@ -4,9 +4,10 @@ const PLATFORMS = {
   gog: { name: 'GOG', cls: 'gog' },
   ea: { name: 'EA app', cls: 'ea' },
   ubisoft: { name: 'Ubisoft Connect', cls: 'ubisoft' },
+  minecraft: { name: 'Minecraft', cls: 'minecraft' },
 };
 const TOKEN_SNIPPET = `(async () => { let t; try { const r = await fetch('/pointssummary/ajaxgetasyncconfig', { headers: { Accept: 'application/json' } }); t = JSON.parse(await r.text()).data.webapi_token; } catch {} const c = document.querySelector('#application_config'); if (!t && c) { try { t = JSON.parse(c.dataset.store_user_config || '{}').webapi_token; } catch {} } if (!t && c && c.dataset.loyalty_webapi_token) { t = JSON.parse(c.dataset.loyalty_webapi_token); } if (t) { copy(t); console.log('Token kopiert'); } else { console.log('Kein Token gefunden – bist du angemeldet?'); } })()`;
-const ORDER = ['steam', 'epic', 'gog', 'ea', 'ubisoft'];
+const ORDER = ['steam', 'epic', 'gog', 'ea', 'ubisoft', 'minecraft'];
 
 const state = {
   games: [],
@@ -103,7 +104,7 @@ function coverHtml(g) {
 
 function cardHtml(g) {
   const p = PLATFORMS[g.platform];
-  const sub = g.installed
+  const sub = g.platform === 'minecraft' ? `${esc(g.mcVersion)} · ${esc(g.mcLoader)}` : g.installed
     ? (g.needsUpdate ? `<span class="update-dot">${t('updateAvailable')}</span>` : fmtSize(g.sizeBytes))
     : (g.family ? t('familyLibrary') : t('notInstalled'));
   const action = g.installed
@@ -336,14 +337,15 @@ function updateCounts() {
 
 function render() {
   document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === state.view));
-  const libraryView = !['accounts', 'settings'].includes(state.view);
-  $('#topbar').style.visibility = libraryView ? 'visible' : 'hidden';
+  const libraryView = !['accounts', 'settings', 'minecraft'].includes(state.view);
+  $('#topbar').style.display = libraryView ? '' : 'none';
   updateCounts();
   const c = $('#content');
   if (state.view === 'all') c.innerHTML = renderAll();
   else if (state.view === 'favorites') c.innerHTML = renderAll(true);
   else if (state.view === 'accounts') c.innerHTML = renderAccounts();
   else if (state.view === 'settings') c.innerHTML = renderSettings();
+  else if (state.view === 'minecraft') c.innerHTML = window.MC.render();
   else c.innerHTML = renderPlatform(state.view);
   if (state.selected) renderDrawer();
 }
@@ -369,7 +371,11 @@ function renderDrawer() {
         ${g.family ? `<span class="pill">${t('sharedByFamily')}</span>` : ''}
         ${g.steamHidden ? `<span class="pill">${t('hiddenInSteam')}</span>` : ''}</div>
       <div class="actions">
-        ${g.installed
+        ${g.platform === 'minecraft' ? `
+             <button class="btn play wide" data-act="launch" data-id="${esc(g.id)}">${t('play')}</button>
+             <button class="btn ghost" data-act="folder" data-id="${esc(g.id)}">${t('openFolder')}</button>
+             <button class="btn ghost" data-act="mcManage" data-id="${esc(g.id)}">${t('mcManage')}</button>`
+        : g.installed
           ? `<button class="btn play wide" data-act="launch" data-id="${esc(g.id)}">${t('play')}</button>
              <button class="btn ${g.needsUpdate ? 'primary' : 'ghost'} wide" data-act="update" data-id="${esc(g.id)}">${g.needsUpdate ? t('installUpdate') : t('checkUpdates')}</button>
              <button class="btn ghost" data-act="folder" data-id="${esc(g.id)}">${t('openFolder')}</button>
@@ -377,10 +383,11 @@ function renderDrawer() {
           : `<button class="btn primary wide" data-act="install" data-id="${esc(g.id)}">${g.installUri ? t('install') : t('installIn', esc(p.name))}</button>`}
         <button class="btn ghost" data-act="favorite" data-id="${esc(g.id)}">${g.favorite ? t('isFavorite') : t('favorite')}</button>
         <button class="btn ghost" data-act="hide" data-id="${esc(g.id)}">${t('hide')}</button>
-        <button class="btn ghost wide" data-act="store" data-id="${esc(g.id)}">${t('openStorePage')}</button>
+        ${g.platform === 'minecraft' ? '' : `<button class="btn ghost wide" data-act="store" data-id="${esc(g.id)}">${t('openStorePage')}</button>`}
       </div>
       <dl class="facts">
         <dt>${t('lastPlayed')}</dt><dd>${fmtAgo(g.lastPlayed)}</dd>
+        ${g.platform === 'minecraft' ? `<dt>${t('mcVersionLoader')}</dt><dd>${esc(g.mcVersion)} · ${esc(g.mcLoader)}</dd>` : ''}
         ${play ? `<dt>${t('playtime')}</dt><dd>${play}</dd>` : ''}
         ${g.installed ? `<dt>${t('size')}</dt><dd id="drawer-size">${fmtSize(g.sizeBytes)}</dd>` : ''}
         ${g.installPath ? `<dt>${t('location')}</dt><dd>${esc(g.installPath)}</dd>` : ''}
@@ -401,8 +408,9 @@ async function act(name, el) {
   try {
     switch (name) {
       case 'launch': {
+        if (g.platform === 'minecraft') toast(t('launching', g.title));
         const r = await call('launch', id);
-        toast(r && r.demo ? t('demoWould', r.uri) : t('launching', g.title));
+        toast(r && r.mc ? r.mc : r && r.demo ? t('demoWould', r.uri) : t('launching', g.title));
         g.lastPlayed = Date.now();
         render();
         break;
@@ -438,6 +446,7 @@ async function act(name, el) {
         render();
         break;
       case 'toggleHidden': toggleHidden(); break;
+      case 'mcManage': state.selected = null; $('#drawer').classList.remove('open'); window.MC.active = g.key; window.MC.tab = 'profiles'; state.view = 'minecraft'; render(); break;
       case 'diagnose': state.diag = await call('diagnose'); render(); break;
       case 'copyDiag': await navigator.clipboard.writeText(state.diag || ''); toast(t('lineCopied')); break;
       case 'close': state.selected = null; $('#drawer').classList.remove('open'); break;
@@ -551,7 +560,7 @@ $('#filter').addEventListener('click', (e) => {
   render();
 });
 $('#refresh').addEventListener('click', loadAll);
-window.api.onLibraryChanged(loadAll);
+window.api.onLibraryChanged(() => { loadAll(); if (state.view === 'minecraft' && window.MC.load) window.MC.load(); });
 window.api.onToast((msg) => toast(msg));
 
 // Statische Texte in index.html übersetzen (data-i18n, data-i18n-placeholder, data-i18n-title)
