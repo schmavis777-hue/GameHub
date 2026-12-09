@@ -31,6 +31,7 @@ contextBridge.exposeInMainWorld('api', {
   setSettings: call('settings:set'),
   pickFolder: call('settings:pickFolder'),
   openUrl: call('app:openUrl'),
+  info: call('app:info'),
   openShop: call('shop:open'),
   diagnose: call('app:diagnose'),
   onLibraryChanged: (fn) => ipcRenderer.on('library:changed', fn),

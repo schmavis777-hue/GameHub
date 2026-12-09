@@ -100,6 +100,10 @@
     meta('description').content = t('pageDescription');
     meta('og:title').content = t('pageTitle');
     meta('og:description').content = t('pageDescription');
+    meta('og:locale').content = lang === 'en' ? 'en_US' : 'de_CH';
+    meta('og:image').content = `https://gamehublauncher.netlify.app/og-image${lang === 'en' ? '-en' : ''}.png`;
+    meta('og:image:alt').content = lang === 'en' ? 'GameHub – Six launchers. One shelf.' : 'GameHub – Sechs Launcher. Ein Regal.';
+    meta('og:url').content = `https://gamehublauncher.netlify.app/${lang === 'en' ? '?lang=en' : ''}`;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });

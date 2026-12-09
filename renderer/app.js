@@ -70,6 +70,7 @@ async function loadAll() {
   btn.classList.add('spin');
   try {
     [state.games, state.accounts, state.settings] = await Promise.all([call('library'), call('accounts'), call('settings')]);
+    if (!state.info) state.info = await call('info').catch(() => ({}));
     if ((state.settings.lang || 'de') !== LANG) applyLang(state.settings.lang || 'de');
     $('#demo-badge').hidden = !state.accounts.demo;
     render();
@@ -304,6 +305,15 @@ function renderSettings() {
       <label class="check"><input type="checkbox" id="set-hideUninstalled" ${s.hideUninstalled ? 'checked' : ''}> ${t('onlyInstalled')}</label>
       <div class="row"><button class="btn primary" data-act="saveSettings">${t('saveRescan')}</button></div>
       ${hiddenList()}
+      <div class="field about">
+        <label>${t('about')}</label>
+        <div class="about-row"><img src="icon.png" alt=""><div><b>GameHub</b><span class="card-sub">${t('version')} ${esc((state.info || {}).version || '')}</span></div></div>
+        <div class="row">
+          <button class="btn ghost" data-url="https://gamehublauncher.netlify.app/${LANG === 'en' ? '?lang=en' : ''}">${t('website')}</button>
+          <button class="btn ghost" data-url="https://github.com/schmavis777-hue/GameHub">GitHub</button>
+          <button class="btn ghost" data-url="https://github.com/schmavis777-hue/GameHub/releases/latest">${t('checkNewVersion')}</button>
+        </div>
+      </div>
       <div class="field">
         <label>${t('diagnostics')}</label>
         <p class="hint">${t('diagnosticsHint')}</p>

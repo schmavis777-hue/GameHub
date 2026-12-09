@@ -629,6 +629,7 @@ handle('settings:pickFolder', async () => {
   const r = await dialog.showOpenDialog(win, { properties: ['openDirectory'] });
   return r.canceled ? null : r.filePaths[0];
 });
+handle('app:info', () => ({ version: app.getVersion(), website: 'https://gamehublauncher.netlify.app/', github: 'https://github.com/schmavis777-hue/GameHub' }));
 handle('app:openUrl', (url) => {
   if (!/^https:\/\//.test(url)) throw new Error('Nur https-Links.');
   return shell.openExternal(url);

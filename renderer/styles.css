@@ -292,3 +292,6 @@ kbd { background: var(--panel-2); border: 1px solid var(--line); border-bottom-w
 @media (max-width: 1100px) { .mc-skin { grid-template-columns: 1fr; } .mc-hero-art { display: none; } .mc-head { flex-wrap: wrap; } }
 .mc .btn.primary { background: linear-gradient(135deg, var(--mc-violet), var(--mc-violet-2)); color: #fff; }
 .mc .segmented button.active { background: #242236; color: #fff; }
+.about-row { display: flex; align-items: center; gap: 12px; }
+.about-row img { width: 40px; height: 40px; border-radius: 10px; }
+.about-row b { display: block; }

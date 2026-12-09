@@ -1,5 +1,11 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Website ist live unter <https://gamehublauncher.netlify.app/> und überall verlinkt (README, App, package.json)
+- Website: feste Adresse, Vorschaubilder für geteilte Links (Deutsch/Englisch), Sitemap, robots.txt, strukturierte Daten
+- App: Bereich „Über GameHub“ in den Einstellungen mit Version und Links
+
 ## 0.2.0 – 2026-12-08
 
 - **Minecraft (Schmavis) eingebaut:** der Schmavis Client, von Rust/Tauri nach JavaScript portiert
