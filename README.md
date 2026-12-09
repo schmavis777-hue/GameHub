@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  🌐 <b>Website: <a href="https://gamehublauncher.netlify.app/">gamehublauncher.netlify.app</a></b>
+</p>
+
+<p align="center">
   <a href="https://gamehublauncher.netlify.app/"><b>Website</b></a> ·
   <a href="https://github.com/schmavis777-hue/GameHub/releases/latest"><b>Herunterladen</b></a> ·
   <a href="#selbst-bauen">Selbst bauen</a> ·
