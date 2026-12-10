@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 0.3.0 – 2026-12-10
 
 - **Ladebildschirm am PC:** Beim Start füllt sich ein Regal, ein Buchrücken pro Launcher. Jeder leuchtet auf, sobald GameHub ihn durchsucht hat, dazu Fortschrittsbalken und Status. Das Hauptfenster erscheint erst, wenn die Bibliothek fertig ist. Mit `--no-splash` lässt er sich abschalten.
 - **GameHub für Android** (Ordner `android/`), gleiches Design wie am PC

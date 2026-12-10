@@ -1,7 +1,7 @@
 {
   "name": "gamehub",
   "productName": "GameHub",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ein Launcher für Steam, Epic Games, GOG, EA app, Ubisoft Connect und Minecraft",
   "main": "src/main.js",
   "scripts": {
