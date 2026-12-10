@@ -188,6 +188,8 @@ build.bat              Ein-Klick-Build für Windows
 
 ## Tastenkürzel
 
+Beim Start zeigt GameHub einen Ladebildschirm, bis alle Launcher durchsucht sind. Wer ihn nicht will, startet GameHub mit `--no-splash`.
+
 | Kürzel | Funktion |
 |---|---|
 | <kbd>Strg</kbd>+<kbd>F</kbd> | Suche |

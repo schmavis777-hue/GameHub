@@ -78,6 +78,8 @@ async function loadAll() {
     toast(e.message, true);
   } finally {
     btn.classList.remove('spin');
+    // Beim ersten Mal: Bescheid geben, damit der Ladebildschirm verschwindet
+    if (!state.booted) { state.booted = true; requestAnimationFrame(() => window.api.ready()); }
   }
 }
 

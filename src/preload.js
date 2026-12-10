@@ -34,6 +34,7 @@ contextBridge.exposeInMainWorld('api', {
   info: call('app:info'),
   openShop: call('shop:open'),
   diagnose: call('app:diagnose'),
+  ready: () => ipcRenderer.send('app:ready'),
   onLibraryChanged: (fn) => ipcRenderer.on('library:changed', fn),
   onToast: (fn) => ipcRenderer.on('app:toast', (_e, msg) => fn(msg)),
   mc: {

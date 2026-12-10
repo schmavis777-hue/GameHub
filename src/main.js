@@ -41,6 +41,7 @@ function log(...args) {
   } catch { /* Logging darf nie stören */ }
 }
 let win;
+let splash;
 let library = new Map();
 
 const LAUNCHERS = {
@@ -51,9 +52,58 @@ const LAUNCHERS = {
   ubisoft: { name: 'Ubisoft Connect', open: 'uplay://', exe: ['C:\\Program Files (x86)\\Ubisoft\\Ubisoft Game Launcher\\UbisoftConnect.exe', 'C:\\Program Files (x86)\\Ubisoft\\Ubisoft Game Launcher\\upc.exe'] },
 };
 
+// ---------- Ladebildschirm ----------
+// Erscheint sofort beim Start und zeigt, welche Launcher schon durchsucht sind.
+// Das Hauptfenster kommt erst, wenn die Bibliothek fertig gezeichnet ist.
+const SPLASH_MIN_MS = 1700; // so lange, dass die Animation einmal durchläuft
+const SPLASH_MAX_MS = 20000; // spätestens dann kommt das Hauptfenster trotzdem
+let splashShownAt = 0;
+let splashEnding = false;
+
+function createSplash() {
+  splash = new BrowserWindow({
+    width: 580, height: 380, frame: false, transparent: true, resizable: false, movable: true,
+    maximizable: false, fullscreenable: false, center: true, show: false, backgroundColor: '#00000000',
+    title: 'GameHub', icon: path.join(__dirname, '..', 'renderer', 'icon.png'),
+    webPreferences: { preload: path.join(__dirname, 'splash-preload.js'), contextIsolation: true, sandbox: true },
+  });
+  splash.loadFile(path.join(__dirname, '..', 'renderer', 'splash.html'), { query: { lang: lang() } });
+  splash.once('ready-to-show', () => {
+    splashShownAt = Date.now();
+    splash.show();
+    splash.webContents.send('splash:info', { version: app.getVersion() });
+  });
+  splash.webContents.on('will-navigate', (e) => e.preventDefault());
+  splash.on('closed', () => { splash = null; });
+  setTimeout(endSplash, SPLASH_MAX_MS);
+}
+
+function splashProgress(key) {
+  if (splash && !splash.isDestroyed()) splash.webContents.send('splash:progress', key);
+}
+
+function showMain() {
+  if (win && !win.isDestroyed() && !win.isVisible()) { win.show(); win.focus(); }
+  if (splash && !splash.isDestroyed()) splash.destroy();
+}
+
+function endSplash() {
+  if (splashEnding) return;
+  splashEnding = true;
+  if (!splash || splash.isDestroyed()) return showMain();
+  const wait = Math.max(0, SPLASH_MIN_MS - (Date.now() - (splashShownAt || Date.now())));
+  setTimeout(() => {
+    if (!splash || splash.isDestroyed()) return showMain();
+    splash.webContents.send('splash:done');
+    // Der Ladebildschirm meldet das Ende seiner Ausblende-Animation; sicherheitshalber auch per Zeit
+    ipcMain.once('splash:finished', showMain);
+    setTimeout(showMain, 2500);
+  }, wait);
+}
+
 function createWindow() {
   win = new BrowserWindow({
-    width: 1400, height: 880, minWidth: 980, minHeight: 620,
+    width: 1400, height: 880, minWidth: 980, minHeight: 620, show: !splash,
     backgroundColor: '#0d0f14', autoHideMenuBar: true, title: 'GameHub', icon: path.join(__dirname, '..', 'renderer', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true },
   });
@@ -77,12 +127,14 @@ async function buildLibrary() {
     : await scanSteamHidden({ steamPath: s.steamPath, steamId: data.accounts.steam && data.accounts.steam.steamId }).catch(() => new Set());
   if (DEMO) installed = demo.installed();
   else {
+    // Jeder fertige Launcher leuchtet im Ladebildschirm auf
+    const tick = (key, p) => p.finally(() => splashProgress(key));
     const results = await Promise.allSettled([
-      scanSteam({ steamPath: s.steamPath }),
-      scanEpic({ epicManifests: s.epicManifests }),
-      scanEa(),
-      scanUbisoft(),
-      scanGog(),
+      tick('steam', scanSteam({ steamPath: s.steamPath })),
+      tick('epic', scanEpic({ epicManifests: s.epicManifests })),
+      tick('ea', scanEa()),
+      tick('ubisoft', scanUbisoft()),
+      tick('gog', scanGog()),
     ]);
     installed = results.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
   }
@@ -420,6 +472,8 @@ function handle(channel, fn) {
 }
 
 handle('library:get', buildLibrary);
+// Die Bibliothek ist zum ersten Mal gezeichnet: Ladebildschirm ausblenden
+ipcMain.on('app:ready', () => endSplash());
 handle('game:launch', async (id) => {
   const g = game(id);
   store.update((d) => { d.lastPlayed[id] = Date.now(); });
@@ -647,6 +701,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 app.on('second-instance', () => {
   if (!win) return;
   if (win.isMinimized()) win.restore();
+  if (!win.isVisible()) return;
   win.focus();
 });
 eaAccount.setLogger(log);
@@ -654,6 +709,7 @@ process.on('unhandledRejection', (e) => log('unhandledRejection', e));
 process.on('uncaughtException', (e) => log('uncaughtException', e));
 
 app.whenReady().then(() => {
+  if (!process.argv.includes('--no-splash')) createSplash();
   createWindow();
   // Bibliotheken im Hintergrund aktualisieren
   if (!DEMO) {
