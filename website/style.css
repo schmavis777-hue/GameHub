@@ -276,3 +276,51 @@ td.p::before { border: 2px solid var(--ink); width: 9px; height: 9px; box-sizing
 }
 .mc-art { width: 100%; }
 .mc-art i { min-width: 0; }
+
+/* Android-Abschnitt: dunkles Handy im Stil der App, helle Seite drumherum */
+:root { --play: #5AA9E6; --galaxy: #9D7BFF; --ok: #3ECF8E; }
+.btn-download.alt { background: var(--paper); }
+.droid { background: var(--paper); padding: 112px 0; }
+.droid-inner { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: center; }
+.droid-copy h2 { max-width: 15ch; }
+.kicker { display: inline-block; font: 700 14px/1 "Atkinson", sans-serif; text-transform: uppercase; letter-spacing: .08em;
+  background: var(--cart); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px; margin-bottom: 18px; }
+.droid-list li::before { background: linear-gradient(135deg, var(--play), var(--gog) 50%, var(--galaxy)); border-radius: 4px; }
+.droid-actions { margin-top: 36px; }
+.phone {
+  margin: 0; justify-self: center; width: min(300px, 100%); aspect-ratio: 9 / 18.5;
+  background: #05060A; border-radius: 40px; padding: 12px; transform: rotate(2.5deg);
+  box-shadow: 0 40px 70px -30px rgb(27 20 70 / .6), 0 0 0 2px var(--ink);
+}
+.ph-screen { height: 100%; background: #0D0F14; border-radius: 30px; overflow: hidden; padding: 22px 14px; display: flex; flex-direction: column; gap: 10px;
+  font: 12px/1.3 "Atkinson", sans-serif; color: #E8EAF0; }
+.ph-head { display: flex; align-items: center; gap: 8px; }
+.ph-head b { font: 700 15px "Bricolage", sans-serif; }
+.ph-head span { color: #8A91A2; font-size: 11px; }
+.ph-mark { width: 16px; height: 16px; border-radius: 5px; background: conic-gradient(#5AA9E6, #2DD4BF, #9D7BFF, #FF5A5F, #D4D4D8, #5AA9E6); }
+.ph-search { background: #1A1E27; border: 1px solid #252A35; border-radius: 7px; padding: 7px 10px; color: #8A91A2; }
+.ph-chips { display: flex; gap: 2px; background: #1A1E27; border: 1px solid #252A35; border-radius: 7px; padding: 2px; width: max-content; color: #8A91A2; }
+.ph-chips span { padding: 3px 9px; border-radius: 5px; }
+.ph-chips .on { background: #252A35; color: #E8EAF0; }
+.ph-cont { display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #1B2A3A, #13161D); border: 1px solid #252A35; border-radius: 10px; padding: 9px; }
+.ph-cont-text { display: grid; flex: 1; min-width: 0; }
+.ph-cont-text small { color: #8A91A2; display: flex; white-space: nowrap; align-items: center; gap: 4px; font-size: 10px; }
+.ph-play { background: var(--ok); color: #0D0F14; font-weight: 700; border-radius: 7px; padding: 6px 8px; font-size: 11px; white-space: nowrap; }
+.ph-group { display: flex; align-items: center; gap: 7px; font: 650 13px "Bricolage", sans-serif; margin-top: 4px; }
+.ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.ph-tile { aspect-ratio: 1 / 1.18; border-radius: 9px; border: 1px solid #252A35; display: grid; place-items: center; }
+.ph-tile.play { background: linear-gradient(135deg, #263E55, #111620); }
+.ph-tile.galaxy { background: linear-gradient(135deg, #35295A, #13121F); }
+.ph-icon { display: block; width: 52%; aspect-ratio: 1; border-radius: 24%; }
+.ph-cont .ph-icon { width: 34px; flex: none; }
+.ph-icon.i1 { background: linear-gradient(135deg, #FFD23F, #FF8A3D); }
+.ph-icon.i2 { background: linear-gradient(135deg, #2DD4BF, #1A7F8E); }
+.ph-icon.i3 { background: linear-gradient(135deg, #FF5A5F, #8C2F57); }
+.ph-icon.i4 { background: linear-gradient(135deg, #9D7BFF, #4F3BB0); }
+.ph-icon.i5 { background: linear-gradient(135deg, #62C46E, #2A6B3A); }
+.d.play { background: var(--play); } .d.galaxy { background: var(--galaxy); }
+.ph-screen .d { width: 7px; height: 7px; }
+@media (max-width: 900px) {
+  .droid-inner { grid-template-columns: 1fr; gap: 56px; }
+  .phone { width: min(260px, 80%); order: 2; }
+}

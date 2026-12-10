@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GameHub – alle deine PC-Spiele in einem Regal</title>
-  <meta name="description" content="GameHub zeigt deine Spiele von Steam, Epic Games, GOG, EA app und Ubisoft Connect in einer Bibliothek – mit eingebautem Minecraft-Launcher. Starten, installieren, aktualisieren und einkaufen, kostenlos und Open Source für Windows.">
-  <meta property="og:title" content="GameHub – alle deine PC-Spiele in einem Regal">
-  <meta property="og:description" content="Steam, Epic Games, GOG, EA app, Ubisoft Connect und Minecraft in einer Bibliothek. Kostenlos und Open Source für Windows.">
+  <title>GameHub – alle deine Spiele in einem Regal, am PC und auf dem Handy</title>
+  <meta name="description" content="GameHub zeigt deine Spiele von Steam, Epic Games, GOG, EA app und Ubisoft Connect in einer Bibliothek – mit eingebautem Minecraft-Launcher. Starten, installieren, aktualisieren und einkaufen, kostenlos und Open Source für Windows. Neu auch für Android.">
+  <meta property="og:title" content="GameHub – alle deine Spiele in einem Regal, am PC und auf dem Handy">
+  <meta property="og:description" content="Steam, Epic Games, GOG, EA app, Ubisoft Connect und Minecraft in einer Bibliothek. Kostenlos und Open Source für Windows und Android.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gamehublauncher.netlify.app/">
   <meta property="og:site_name" content="GameHub">
@@ -29,9 +29,9 @@
     "@type": "SoftwareApplication",
     "name": "GameHub",
     "url": "https://gamehublauncher.netlify.app/",
-    "downloadUrl": "https://github.com/schmavis777-hue/GameHub/releases/latest",
+    "downloadUrl": ["https://github.com/schmavis777-hue/GameHub/releases/latest", "https://github.com/schmavis777-hue/GameHub/releases/download/android/GameHub-Android.apk"],
     "applicationCategory": "GameApplication",
-    "operatingSystem": "Windows 10, Windows 11",
+    "operatingSystem": "Windows 10, Windows 11, Android 8+",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
     "license": "https://opensource.org/licenses/MIT",
     "inLanguage": ["de", "en"]
@@ -50,6 +50,7 @@
     <nav data-i18n-aria="navLabel" aria-label="Seitennavigation">
       <a href="#koennen" data-i18n="navFeatures">Funktionen</a>
       <a href="#minecraft" data-i18n="navMinecraft">Minecraft</a>
+      <a href="#android" data-i18n="navAndroid">Android</a>
       <a href="#launcher" data-i18n="navLaunchers">Launcher</a>
       <a href="#start" data-i18n="navInstall">Installation</a>
       <a class="nav-gh" href="https://github.com/schmavis777-hue/GameHub">GitHub</a>
@@ -66,7 +67,7 @@
         <span class="line" data-i18n="heroLine1">Sechs Launcher.</span>
         <span class="line big" data-i18n="heroLine2">Ein Regal.</span>
       </h1>
-      <p class="hero-lead" data-i18n="heroLead">GameHub holt deine Spiele aus Steam, Epic Games, GOG, der EA app und Ubisoft Connect in eine Bibliothek, und Minecraft mit Mods und Profilen gleich dazu. Du startest, installierst und aktualisierst alles von einem Ort aus.</p>
+      <p class="hero-lead" data-i18n="heroLead">GameHub holt deine Spiele aus Steam, Epic Games, GOG, der EA app und Ubisoft Connect in eine Bibliothek, und Minecraft mit Mods und Profilen gleich dazu. Du startest, installierst und aktualisierst alles von einem Ort aus. Und jetzt auch auf dem Handy: GameHub für Android findet deine Handyspiele von selbst.</p>
 
       <div class="shelf" aria-hidden="true">
         <div class="pile" data-store="steam" style="--n:5">
@@ -94,6 +95,10 @@
         <a class="btn-download" href="https://github.com/schmavis777-hue/GameHub/releases/latest">
           <span class="btn-main" data-i18n="ctaDownload">Für Windows herunterladen</span>
           <span class="btn-sub" data-i18n="ctaSub">Kostenlos, Windows 10 und 11</span>
+        </a>
+        <a class="btn-download alt" href="https://github.com/schmavis777-hue/GameHub/releases/download/android/GameHub-Android.apk">
+          <span class="btn-main" data-i18n="ctaAndroid">Für Android herunterladen</span>
+          <span class="btn-sub" data-i18n="ctaAndroidSub">APK, Android 8 oder neuer</span>
         </a>
         <a class="btn-plain" href="https://github.com/schmavis777-hue/GameHub" data-i18n="ctaSource">Quellcode auf GitHub ansehen</a>
       </div>
@@ -169,6 +174,49 @@
       </div>
     </section>
 
+    <section class="droid" id="android" aria-labelledby="android-titel">
+      <div class="droid-inner">
+        <figure class="phone" data-i18n-aria="phoneLabel" aria-label="Vereinfachte Ansicht von GameHub für Android">
+          <div class="ph-screen">
+            <div class="ph-head"><i class="ph-mark"></i><b>GameHub</b><span data-i18n="phCount">12 Spiele</span></div>
+            <div class="ph-search" data-i18n="shotSearch">Spiele durchsuchen …</div>
+            <div class="ph-chips"><span class="on" data-i18n="phAll">Alle</span><span data-i18n="phFav">Favoriten</span></div>
+            <div class="ph-cont">
+              <span class="ph-icon i1"></span>
+              <span class="ph-cont-text"><b data-i18n="phGame">Kupferwald</b><small><em class="d play"></em>Play · <span data-i18n="phYesterday">Gestern</span></small></span>
+              <span class="ph-play" data-i18n="phPlay">▶ Spielen</span>
+            </div>
+            <div class="ph-group"><em class="d play"></em>Google Play</div>
+            <div class="ph-grid">
+              <span class="ph-tile play"><i class="ph-icon i2"></i></span><span class="ph-tile play"><i class="ph-icon i3"></i></span><span class="ph-tile play"><i class="ph-icon i4"></i></span>
+            </div>
+            <div class="ph-group"><em class="d galaxy"></em>Galaxy Store</div>
+            <div class="ph-grid">
+              <span class="ph-tile galaxy"><i class="ph-icon i5"></i></span><span class="ph-tile galaxy"><i class="ph-icon i1"></i></span><span class="ph-tile galaxy"><i class="ph-icon i3"></i></span>
+            </div>
+          </div>
+        </figure>
+        <div class="droid-copy">
+          <p class="kicker" data-i18n="droidKicker">Neu</p>
+          <h2 id="android-titel" data-i18n="droidTitle">Dein Regal passt jetzt in die Hosentasche</h2>
+          <p class="section-lead" data-i18n="droidLead">GameHub für Android sieht aus wie am PC und sammelt alle Spiele auf deinem Handy an einem Ort, egal ob aus Google Play, dem Galaxy Store oder von woanders.</p>
+          <ul class="mc-list droid-list">
+            <li data-i18n-html="droid1"><strong>Findet deine Spiele selbst.</strong> GameHub erkennt Spiele an ihrer Android-Kategorie und an ihrer Engine, etwa Unity, Unreal oder Godot. Fehlt eines, fügst du es mit + hinzu.</li>
+            <li data-i18n-html="droid2"><strong>Weiss, worum es geht.</strong> Zu jedem Spiel zeigt GameHub eine kurze Beschreibung aus Google Play, dazu Version, Engine und das Datum des letzten Updates.</li>
+            <li data-i18n-html="droid3"><strong>Spielen und aktualisieren.</strong> Ein Tipp startet das Spiel. „Aktualisieren“ öffnet es in dem Store, aus dem es kommt, dort installierst du das Update.</li>
+            <li data-i18n-html="droid4"><strong>Weiterspielen und Favoriten.</strong> Die zuletzt gestarteten Spiele stehen oben, Favoriten markierst du mit dem Stern.</li>
+          </ul>
+          <div class="droid-actions">
+            <a class="btn-download" href="https://github.com/schmavis777-hue/GameHub/releases/download/android/GameHub-Android.apk">
+              <span class="btn-main" data-i18n="ctaAndroid2">APK herunterladen</span>
+              <span class="btn-sub" data-i18n="ctaAndroidSub2">Kostenlos, ohne Werbung, Android 8+</span>
+            </a>
+          </div>
+          <p class="mc-note" data-i18n="droidNote">So installierst du sie: APK auf dem Handy öffnen und „Installation aus dieser Quelle erlauben“ bestätigen. Neue Versionen installierst du einfach darüber.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="stores" id="launcher" aria-labelledby="launcher-titel">
       <h2 id="launcher-titel" data-i18n="storesTitle">Was mit welchem Launcher geht</h2>
       <p class="section-lead" data-i18n="storesLead">Ehrlich aufgeschlüsselt: Steam, Epic und GOG sind die verlässlichsten. EA und Ubisoft bieten keine offizielle Schnittstelle für Bibliotheken, deshalb kann deren Anmeldung zeitweise ausfallen. Installierte Spiele erkennt GameHub immer.</p>
@@ -221,14 +269,14 @@
       <h2 id="fine-titel" data-i18n="fineTitle">Gut zu wissen</h2>
       <div class="fine-grid">
         <p data-i18n-html="fine1"><strong>Die Launcher bleiben nötig.</strong> GameHub ersetzt sie nicht, sondern steuert sie. Steam, die EA app und die anderen müssen installiert sein, damit Spiele starten.</p>
-        <p data-i18n-html="fine2"><strong>Deine Daten bleiben bei dir.</strong> Anmeldungen und Schlüssel speichert GameHub verschlüsselt auf deinem PC. Bezahlt wird direkt im jeweiligen Shop, GameHub sieht keine Zahlungsdaten.</p>
+        <p data-i18n-html="fine2"><strong>Deine Daten bleiben bei dir.</strong> Anmeldungen und Schlüssel speichert GameHub verschlüsselt auf deinem PC. Bezahlt wird direkt im jeweiligen Shop, GameHub sieht keine Zahlungsdaten. Die Android-App braucht nur Internet für die Spielbeschreibungen.</p>
         <p data-i18n-html="fine3"><strong>Offener Quellcode.</strong> Jede Zeile liegt auf GitHub. Du kannst nachlesen, was GameHub tut, und die App selbst bauen.</p>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p data-i18n="footNote">GameHub ist ein privates Open-Source-Projekt unter MIT-Lizenz und steht in keiner Verbindung zu Valve, Epic Games, GOG, Electronic Arts, Ubisoft, Mojang oder Microsoft. Minecraft ist eine Marke von Mojang Synergies AB. Alle Marken gehören ihren Inhabern.</p>
+    <p data-i18n="footNote">GameHub ist ein privates Open-Source-Projekt unter MIT-Lizenz und steht in keiner Verbindung zu Valve, Epic Games, GOG, Electronic Arts, Ubisoft, Mojang, Microsoft, Google oder Samsung. Android und Google Play sind Marken von Google LLC. Minecraft ist eine Marke von Mojang Synergies AB. Alle Marken gehören ihren Inhabern.</p>
     <p><a href="https://github.com/schmavis777-hue/GameHub">GitHub</a> <a href="https://github.com/schmavis777-hue/GameHub/releases" data-i18n="footReleases">Alle Versionen</a> <a href="https://github.com/schmavis777-hue/GameHub/issues" data-i18n="footIssues">Fehler melden</a></p>
   </footer>
 </body>

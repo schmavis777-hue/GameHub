@@ -5,7 +5,8 @@
 <p align="center">
   Alle PC-Spiele aus <b>Steam, Epic Games, GOG, EA app und Ubisoft Connect</b> in einer Bibliothek,<br>
   dazu ein eingebauter <b>Minecraft-Launcher</b> (Schmavis) mit Profilen, Mods und Skins.<br>
-  Starten, installieren, aktualisieren und einkaufen von einem Ort aus. Für Windows, kostenlos, Open Source.
+  Starten, installieren, aktualisieren und einkaufen von einem Ort aus. Für Windows, kostenlos, Open Source.<br>
+  <b>Neu:</b> GameHub für <b>Android</b>, mit allen Spielen auf deinem Handy.
 </p>
 
 <p align="center">
@@ -15,6 +16,7 @@
 <p align="center">
   <a href="https://gamehublauncher.netlify.app/"><b>Website</b></a> ·
   <a href="https://github.com/schmavis777-hue/GameHub/releases/latest"><b>Herunterladen</b></a> ·
+  <a href="https://github.com/schmavis777-hue/GameHub/releases/download/android/GameHub-Android.apk"><b>Android-APK</b></a> ·
   <a href="#selbst-bauen">Selbst bauen</a> ·
   <a href="#english">English</a>
 </p>
@@ -63,6 +65,30 @@ GameHub enthält den [Schmavis Client](https://github.com/schmavis777-hue/Schmav
 Unterschiede zum eigenständigen Schmavis Client: Die Oberfläche ist in GameHub integriert. Modpacks stellen das Profil selbst auf die richtige Version um. Die Anmeldung wird verschlüsselt gespeichert. ZIP-Archive entpackt GameHub ohne Zusatzpakete.
 
 Hinweis: Die Microsoft-Anmeldung nutzt die App-ID des Schmavis Client. Bis Mojang diese App-ID für die Minecraft-API freigegeben hat, kann die Anmeldung mit „Minecraft-Login: HTTP 403“ enden. Der Offline-Modus funktioniert unabhängig davon.
+
+## GameHub für Android
+
+Im Ordner [`android/`](android) liegt GameHub fürs Handy. Es sieht aus wie die App am PC (dunkel, Kacheln nach Herkunft geordnet, grüner „Spielen“-Knopf) und ist bewusst schlicht gebaut: reines Java, keine Bibliotheken, eine APK von rund 130 KB.
+
+- **Erkennt installierte Spiele von selbst:** an der Android-Kategorie „Spiel“ und an der Spiel-Engine (Unity, Unreal, Godot, Cocos2d-x, libGDX, GameMaker, Defold, SDL). Fehlt ein Spiel, fügst du es mit **+** hinzu. Mit „Aus GameHub entfernen“ blendest du eines aus.
+- **Kurzbeschreibung:** GameHub lädt die Beschreibung des Spiels aus Google Play und speichert sie. Ohne Internet bleibt die gespeicherte Beschreibung stehen.
+- **Spielen:** ein Tipp auf „Spielen“ (oder lange auf die Kachel drücken).
+- **Aktualisieren:** öffnet das Spiel in dem Store, aus dem es installiert wurde (Google Play, Galaxy Store, Amazon, AppGallery, F-Droid oder die Epic-Games-App). Dort steht dann „Aktualisieren“, falls ein Update bereitliegt. Selbst installieren darf eine normale App Updates aus Stores nicht, das macht Android nur über den Store.
+- Weiterspielen-Leiste, Favoriten, Suche, Sortierung (A–Z, zuletzt gespielt, zuletzt aktualisiert), Version, Engine und Datum des letzten Updates.
+- **Deutsch und Englisch**, je nach Sprache des Handys. Android 8 oder neuer.
+
+**Installieren:** [`GameHub-Android.apk`](https://github.com/schmavis777-hue/GameHub/releases/download/android/GameHub-Android.apk) auf dem Handy herunterladen, öffnen und „Installation aus dieser Quelle erlauben“ bestätigen. Neue Versionen installierst du einfach darüber.
+
+**APK bauen:**
+
+- **Automatisch:** Jeder Push, der etwas in `android/` ändert, baut auf GitHub die APK (Workflow „Android“) und ersetzt sie im Release [`android`](https://github.com/schmavis777-hue/GameHub/releases/tag/android).
+- **Selbst:** Android Studio öffnen und den Ordner `android` laden, oder mit installiertem Android SDK:
+  ```
+  cd android
+  ./gradlew assembleRelease
+  ```
+  Die APK liegt danach in `android/app/build/outputs/apk/release/app-release.apk`.
+- **Signatur:** Die APK wird mit `android/app/gamehub.keystore` signiert (Passwort `gamehub`), damit jede neue Version eine vorhandene Installation aktualisieren kann. Der Schlüssel ist öffentlich, wie ein Debug-Schlüssel. Wer einen eigenen will, legt in den Repository-Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` und `ANDROID_KEY_ALIAS` an. Achtung: Ein Wechsel des Schlüssels verlangt einmal Deinstallieren und neu Installieren.
 
 ## Installation
 
@@ -187,6 +213,7 @@ Schriften der Webseite: Bricolage Grotesque und Atkinson Hyperlegible, beide unt
 **GameHub** is a free, open-source Windows launcher that puts your games from Steam, Epic Games, GOG, EA app and Ubisoft Connect into one library, with a built-in Minecraft: Java Edition launcher (Schmavis) for profiles, mod loaders, Modrinth mods, Microsoft sign-in, skins and offline play. Launch, install, update and shop from one place. The UI is available in English (switch at the bottom of the sidebar).
 
 - **Download:** [latest release](https://github.com/schmavis777-hue/GameHub/releases/latest). Installer or portable .exe.
+- **Android:** [GameHub-Android.apk](https://github.com/schmavis777-hue/GameHub/releases/download/android/GameHub-Android.apk) (Android 8+). The phone app in `android/` detects installed games (Android game category or game engine such as Unity, Unreal, Godot), shows a short description from Google Play, launches games and opens updates in the store each game came from. Same dark design as the PC app, plain Java with no libraries. Build with `cd android && ./gradlew assembleRelease`, or let the "Android" workflow build it on every push.
 - **Build:** `npm install && npm run dist`, or double-click `build.bat`.
 - **Release:** push a tag like `v0.2.0` and GitHub Actions builds and attaches the .exe files.
 - **Website:** live at <https://gamehublauncher.netlify.app/?lang=en>. `website/` deploys to Netlify as is (`netlify.toml` included). It is bilingual (English/German) with a switch in the header, browser-language detection and `?lang=en` links.

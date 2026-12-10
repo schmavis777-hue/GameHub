@@ -2,6 +2,13 @@
 
 ## Unveröffentlicht
 
+- **GameHub für Android** (Ordner `android/`), gleiches Design wie am PC
+  - Erkennt installierte Spiele an der Android-Kategorie und an der Spiel-Engine (Unity, Unreal, Godot, …)
+  - Kurzbeschreibung aus Google Play, dazu Version, Engine und letztes Update
+  - Spielen, Aktualisieren über den passenden Store, Favoriten, Weiterspielen, Suche, Sortierung
+  - Spiele von Hand hinzufügen oder ausblenden, Deutsch und Englisch
+  - APK-Build per GitHub Actions, Download im Release `android`
+- Website: Abschnitt „Android“ mit Handy-Ansicht und APK-Download (Deutsch/Englisch)
 - Website ist live unter <https://gamehublauncher.netlify.app/> und überall verlinkt (README, App, package.json)
 - Website: feste Adresse, Vorschaubilder für geteilte Links (Deutsch/Englisch), Sitemap, robots.txt, strukturierte Daten
 - App: Bereich „Über GameHub“ in den Einstellungen mit Version und Links
