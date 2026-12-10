@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GameHub</string>
+    <string name="search_hint">Search games …</string>
+    <string name="filter_all">All</string>
+    <string name="filter_fav">Favorites</string>
+    <string name="sort_az">A–Z</string>
+    <string name="sort_played">Last played</string>
+    <string name="sort_updated">Recently updated</string>
+    <string name="title_all">All games</string>
+    <string name="title_fav">Favorites</string>
+    <string name="continue_playing">Continue playing</string>
+    <plurals name="games_count">
+        <item quantity="one">%d game</item>
+        <item quantity="other">%d games</item>
+    </plurals>
+    <string name="play">▶︎  Play</string>
+    <string name="update">Update</string>
+    <string name="update_hint">Opens %1$s. If an update is waiting, you install it there.</string>
+    <string name="update_hint_other">This game didn\'t come from an app store. GameHub opens Google Play, in case it\'s listed there.</string>
+    <string name="update_hint_epic">Opens the Epic Games app, which installs updates for its games.</string>
+    <string name="info_version">Version</string>
+    <string name="info_updated">Updated</string>
+    <string name="info_installed">Installed</string>
+    <string name="info_engine">Engine</string>
+    <string name="info_engine_unknown">Unknown</string>
+    <string name="description">Description</string>
+    <string name="desc_loading">Loading description …</string>
+    <string name="desc_none">No description found for this game.</string>
+    <string name="desc_source_play">Source: Google Play</string>
+    <string name="desc_source_app">Source: the app itself</string>
+    <string name="more">Show more</string>
+    <string name="less">Show less</string>
+    <string name="app_info">App info</string>
+    <string name="remove">Remove from GameHub</string>
+    <string name="removed">%s removed. You can add it again with +.</string>
+    <string name="add_title">Add a game</string>
+    <string name="add_none">No other apps found.</string>
+    <string name="added">%s added</string>
+    <string name="empty_title">No games found</string>
+    <string name="empty_text">GameHub recognises games by their Android category and their game engine. Missing one? Add it with +.</string>
+    <string name="empty_search">Nothing matches your search.</string>
+    <string name="empty_fav">No favorites yet. Open a game and tap the star.</string>
+    <string name="scanning">Looking for games …</string>
+    <string name="refreshed">Library updated</string>
+    <string name="cannot_launch">This game can\'t be started.</string>
+    <string name="no_store">No app store found.</string>
+    <string name="store_other">Other source</string>
+    <string name="store_other_short">Other</string>
+    <string name="back">Back</string>
+    <string name="add">Add game</string>
+    <string name="refresh">Refresh</string>
+    <string name="favorite">Favorite</string>
+    <string name="never">Never</string>
+</resources>

@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signatur: Standardmässig der Schlüssel aus diesem Ordner, damit jede gebaute APK
+// eine vorhandene GameHub-Installation aktualisieren kann. Ein eigener Schlüssel
+// lässt sich über Umgebungsvariablen setzen (siehe README).
+def ksPath = System.getenv('GAMEHUB_KEYSTORE') ?: 'gamehub.keystore'
+def ksPass = System.getenv('GAMEHUB_KEYSTORE_PASSWORD') ?: 'gamehub'
+def ksAlias = System.getenv('GAMEHUB_KEY_ALIAS') ?: 'gamehub'
+def ksKeyPass = System.getenv('GAMEHUB_KEY_PASSWORD') ?: ksPass
+
+android {
+    namespace 'io.github.schmavis777.gamehub'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.schmavis777.gamehub'
+        minSdk 26
+        targetSdk 35
+        // Auf GitHub zählt jede Build-Nummer hoch, damit Updates sich installieren lassen
+        versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        gamehub {
+            storeFile file(ksPath)
+            storePassword ksPass
+            keyAlias ksAlias
+            keyPassword ksKeyPass
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.gamehub
+        }
+        debug {
+            signingConfig signingConfigs.gamehub
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
